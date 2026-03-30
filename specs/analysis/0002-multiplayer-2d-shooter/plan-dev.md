@@ -636,11 +636,11 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 8.1. Создать `src/auth/index.ts` — инициализация Express app, подключение middleware в порядке: helmet → cors → cookie-parser → rateLimiter (для /api/v1/auth/login, /api/v1/auth/register) → routes; запуск сервера на `PORT` из process.env (default 3001)
-- [ ] 8.2. Создать `src/auth/routes/authRoutes.ts` — маршруты `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/me`; middleware `jwtAuth` подключён только к `GET /api/v1/auth/me`
-- [ ] 8.3. Создать `src/auth/routes/internalRoutes.ts` — маршрут `POST /internal/match-result`; middleware `internalAuth` подключён к маршруту (deps: 8.2)
-- [ ] 8.4. Создать `src/auth/middleware/jwtAuth.ts` — Express middleware: извлечение JWT из `req.cookies.token`, верификация через `jsonwebtoken.verify(token, JWT_SECRET)`, установка `req.user = {id, username}` при успехе; ответ 401 при отсутствии или невалидном токене
-- [ ] 8.5. Создать `src/auth/middleware/internalAuth.ts` — проверка заголовка `X-Internal-Secret` по значению `INTERNAL_SECRET` из process.env; ответ 401 при несовпадении (deps: 8.3)
+- [x] 8.1. Создать `src/auth/index.ts` — инициализация Express app, подключение middleware в порядке: helmet → cors → cookie-parser → rateLimiter (для /api/v1/auth/login, /api/v1/auth/register) → routes; запуск сервера на `PORT` из process.env (default 3001)
+- [x] 8.2. Создать `src/auth/routes/authRoutes.ts` — маршруты `POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/auth/me`; middleware `jwtAuth` подключён только к `GET /api/v1/auth/me`
+- [x] 8.3. Создать `src/auth/routes/internalRoutes.ts` — маршрут `POST /internal/match-result`; middleware `internalAuth` подключён к маршруту (deps: 8.2)
+- [x] 8.4. Создать `src/auth/middleware/jwtAuth.ts` — Express middleware: извлечение JWT из `req.cookies.token`, верификация через `jsonwebtoken.verify(token, JWT_SECRET)`, установка `req.user = {id, username}` при успехе; ответ 401 при отсутствии или невалидном токене
+- [x] 8.5. Создать `src/auth/middleware/internalAuth.ts` — проверка заголовка `X-Internal-Secret` по значению `INTERNAL_SECRET` из process.env; ответ 401 при несовпадении (deps: 8.3)
 
 #### TASK-9: Rate limiting middleware (защита от брутфорса)
 - **Сложность:** 3/10
@@ -652,9 +652,9 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 9.1. Создать `src/auth/middleware/rateLimiter.ts` — инициализировать `RateLimiterMemory` (rate-limiter-flexible): `points: 6`, `duration: 60` (секунд); функция-middleware `loginRateLimiter` и `registerRateLimiter` по IP
-- [ ] 9.2. Реализовать логику: при превышении лимита вернуть 429 с `{"error": {"code": "RATE_LIMITED", "message": "Too many login attempts, try again in 60s"}}`; ключ rate limiter — `req.ip` (deps: 9.1)
-- [ ] 9.3. Подключить `loginRateLimiter` к `POST /api/v1/auth/login` и `registerRateLimiter` к `POST /api/v1/auth/register` в `src/auth/routes/authRoutes.ts` (deps: 9.1, 9.2)
+- [x] 9.1. Создать `src/auth/middleware/rateLimiter.ts` — инициализировать `RateLimiterMemory` (rate-limiter-flexible): `points: 6`, `duration: 60` (секунд); функция-middleware `loginRateLimiter` и `registerRateLimiter` по IP
+- [x] 9.2. Реализовать логику: при превышении лимита вернуть 429 с `{"error": {"code": "RATE_LIMITED", "message": "Too many login attempts, try again in 60s"}}`; ключ rate limiter — `req.ip` (deps: 9.1)
+- [x] 9.3. Подключить `loginRateLimiter` к `POST /api/v1/auth/login` и `registerRateLimiter` к `POST /api/v1/auth/register` в `src/auth/routes/authRoutes.ts` (deps: 9.1, 9.2)
 
 #### TASK-10: authService — бизнес-логика register и login
 - **Сложность:** 5/10
