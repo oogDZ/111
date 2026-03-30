@@ -48,10 +48,10 @@ milestone: v0.1.0
 - **Type:** infra
 
 Подзадачи:
-- [ ] 2.1. Определить в `shared/game.ts` интерфейсы: `Player`, `PlayerDelta`, `Projectile`, `Wall`, `LeaderboardEntry` согласно INT-1 контракту из Design
-- [ ] 2.2. Определить типы клиентских событий: `PlayerJoinPayload`, `PlayerMovePayload`, `PlayerShootPayload`, `PlayerAbilityPayload`, `PlayerRespawnPayload`
-- [ ] 2.3. Определить типы серверных событий: `GameStatePayload`, `GameStateDeltaPayload`, `PlayerHitPayload`, `PlayerDiedPayload`, `PlayerSpawnedPayload`, `PlayerLeftPayload`
-- [ ] 2.4. Экспортировать все типы и настроить путь `@shared/game` через `tsconfig.base.json` path alias (deps: 2.1, 2.2, 2.3)
+- [x] 2.1. Определить в `shared/game.ts` интерфейсы: `Player`, `PlayerDelta`, `Projectile`, `Wall`, `LeaderboardEntry` согласно INT-1 контракту из Design
+- [x] 2.2. Определить типы клиентских событий: `PlayerJoinPayload`, `PlayerMovePayload`, `PlayerShootPayload`, `PlayerAbilityPayload`, `PlayerRespawnPayload`
+- [x] 2.3. Определить типы серверных событий: `GameStatePayload`, `GameStateDeltaPayload`, `PlayerHitPayload`, `PlayerDiedPayload`, `PlayerSpawnedPayload`, `PlayerLeftPayload`
+- [x] 2.4. Экспортировать все типы и настроить путь `@shared/game` через `tsconfig.base.json` path alias (deps: 2.1, 2.2, 2.3)
 
 #### TASK-3: Docker Compose для разработки
 - **Сложность:** 4/10
