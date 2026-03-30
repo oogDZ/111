@@ -468,13 +468,13 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 23.1. Создать `src/game-server/handlers/inputHandler.ts` — обработчик `playerMove({x, y, angle})`: обновить позицию и угол в `gameState.getPlayer(socket.id)`; проверить границы карты (clamp до 2400×1800)
-- [ ] 23.2. Обработать `playerShoot({x, y, angle, type})`: создать `Projectile` с параметрами из `ClassConfig` (`speed`, `damage` по `type`); добавить через `gameState.addProjectile`
-- [ ] 23.3. Обработать `playerAbility({class})` для Снайпера: проверить кулдаун (`abilityCooldown === 0`); создать снайперский снаряд (`damage: 20, speed: 56`); установить `abilityCooldown = 5000`
-- [ ] 23.4. Обработать `playerAbility({class: "tank"})` — лазер: проверить кулдаун; запустить зарядку 1000ms через `setTimeout`; по завершении — ray-cast от позиции Танка: найти всех игроков на луче (расстояние до луча < 16px); нанести урон `10 * 3` каждому; broadcast `playerHit` для каждого; установить `abilityCooldown = 5000` (deps: 23.1)
-- [ ] 23.5. Обработать `playerAbility({class: "assault"})` — dash: проверить кулдаун; вычислить новую позицию `pos + 150 * direction`; проверить коллизию со стенами через `PhysicsEngine.checkDashCollision`; обновить позицию; установить `abilityCooldown = 3000`
-- [ ] 23.6. Обработать `playerRespawn({class})`: найти игрока в gameState (он остаётся с `alive: false`); обновить класс, HP, позицию (новый spawn point); установить `alive: true`; broadcast `playerSpawned`
-- [ ] 23.7. Реализовать отмену лазерной зарядки при disconnect (из TC-37): хранить `chargeTimeout` в `PlayerState`; в `disconnect` вызывать `clearTimeout(chargeTimeout)` (deps: 23.4)
+- [x] 23.1. Создать `src/game-server/handlers/inputHandler.ts` — обработчик `playerMove({x, y, angle})`: обновить позицию и угол в `gameState.getPlayer(socket.id)`; проверить границы карты (clamp до 2400×1800)
+- [x] 23.2. Обработать `playerShoot({x, y, angle, type})`: создать `Projectile` с параметрами из `ClassConfig` (`speed`, `damage` по `type`); добавить через `gameState.addProjectile`
+- [x] 23.3. Обработать `playerAbility({class})` для Снайпера: проверить кулдаун (`abilityCooldown === 0`); создать снайперский снаряд (`damage: 20, speed: 56`); установить `abilityCooldown = 5000`
+- [x] 23.4. Обработать `playerAbility({class: "tank"})` — лазер: проверить кулдаун; запустить зарядку 1000ms через `setTimeout`; по завершении — ray-cast от позиции Танка: найти всех игроков на луче (расстояние до луча < 16px); нанести урон `10 * 3` каждому; broadcast `playerHit` для каждого; установить `abilityCooldown = 5000` (deps: 23.1)
+- [x] 23.5. Обработать `playerAbility({class: "assault"})` — dash: проверить кулдаун; вычислить новую позицию `pos + 150 * direction`; проверить коллизию со стенами через `PhysicsEngine.checkDashCollision`; обновить позицию; установить `abilityCooldown = 3000`
+- [x] 23.6. Обработать `playerRespawn({class})`: найти игрока в gameState (он остаётся с `alive: false`); обновить класс, HP, позицию (новый spawn point); установить `alive: true`; broadcast `playerSpawned`
+- [x] 23.7. Реализовать отмену лазерной зарядки при disconnect (из TC-37): хранить `chargeTimeout` в `PlayerState`; в `disconnect` вызывать `clearTimeout(chargeTimeout)` (deps: 23.4)
 
 #### TASK-24: authService — HTTP-клиент для POST /internal/match-result с retry
 - **Сложность:** 4/10
