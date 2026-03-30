@@ -330,8 +330,8 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 46.1. Создать `src/game-client/tests/unit/gameCanvas.test.ts` — смонтировать `GameCanvas.vue` через `@vue/test-utils` с jsdom; тест TC-71: проверить, что в DOM присутствует `canvas#behind` с `z-index: 0`, `svg#objects` с `z-index: 1`, `canvas#front` с `z-index: 2`; все три элемента имеют `width=800, height=600` (fixture `render_layers_init`)
-- [ ] 46.2. Тест TC-4: после `gameStore.applyGameState(game_state_snapshot)` — ClassSelectScreen отображается; после emit `playerJoin` — GameCanvas монтируется, HUD виден с индикатором кулдауна (deps: 46.1)
+- [x] 46.1. Создать `src/game-client/tests/unit/gameCanvas.test.ts` — смонтировать `GameCanvas.vue` через `@vue/test-utils` с jsdom; тест TC-71: проверить, что в DOM присутствует `canvas#behind` с `z-index: 0`, `svg#objects` с `z-index: 1`, `canvas#front` с `z-index: 2`; все три элемента имеют `width=800, height=600` (fixture `render_layers_init`)
+- [x] 46.2. Тест TC-4: после `gameStore.applyGameState(game_state_snapshot)` — ClassSelectScreen отображается; после emit `playerJoin` — GameCanvas монтируется, HUD виден с индикатором кулдауна (deps: 46.1)
 
 #### TASK-47: Integration-тест гостевого подключения (Socket.IO + game-server)
 - **Сложность:** 5/10
@@ -529,10 +529,10 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 27.1. Создать `src/game-server/tests/unit/jwtVerify.test.ts` — тест TC-20: `extractUserFromHandshake` с `connection_with_jwt` fixture — возвращает `{userId, username}`
-- [ ] 27.2. Тест TC-21: `extractUserFromHandshake` с `expired_jwt` fixture — возвращает `null`; соединение не блокируется (гостевой режим)
-- [ ] 27.3. Создать `src/game-server/tests/unit/classConfig.test.ts` — тест TC-31: `CLASS_CONFIG.sniper.speed === 4`, `CLASS_CONFIG.tank.speed === 3`, `CLASS_CONFIG.assault.speed === 4.8`
-- [ ] 27.4. Тест TC-30: после `playerRespawn` для класса `"sniper"` HP устанавливается в 100; для `"tank"` — 200; для `"assault"` — 100 (из `CLASS_CONFIG`)
+- [x] 27.1. Создать `src/game-server/tests/unit/jwtVerify.test.ts` — тест TC-20: `extractUserFromHandshake` с `connection_with_jwt` fixture — возвращает `{userId, username}`
+- [x] 27.2. Тест TC-21: `extractUserFromHandshake` с `expired_jwt` fixture — возвращает `null`; соединение не блокируется (гостевой режим)
+- [x] 27.3. Создать `src/game-server/tests/unit/classConfig.test.ts` — тест TC-31: `CLASS_CONFIG.sniper.speed === 4`, `CLASS_CONFIG.tank.speed === 3`, `CLASS_CONFIG.assault.speed === 4.8`
+- [x] 27.4. Тест TC-30: после `playerRespawn` для класса `"sniper"` HP устанавливается в 100; для `"tank"` — 200; для `"assault"` — 100 (из `CLASS_CONFIG`)
 
 #### TASK-28: Unit-тесты TickLoop (tick rate, кулдауны, лазер Танка)
 - **Сложность:** 5/10
