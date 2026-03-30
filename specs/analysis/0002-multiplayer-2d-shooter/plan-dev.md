@@ -667,11 +667,11 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 10.1. Создать `src/auth/services/authService.ts` — функция `registerUser(username, password)`: валидация (username: 3–20 символов `[a-zA-Z0-9_]`, password: min 6); при невалидных данных бросать `ValidationError`
-- [ ] 10.2. Реализовать в `registerUser`: проверка уникальности username через Prisma; при дублировании бросать `ConflictError`; хеширование пароля bcryptjs (saltRounds=10); Prisma-транзакция: создание `users` + `player_stats` с нулями одновременно (REQ-24, SVC-3 § 9)
-- [ ] 10.3. Реализовать функцию `loginUser(username, password)`: найти пользователя по username — если не найден: бросать `UnauthorizedError`; `bcryptjs.compare(password, password_hash)` — если не совпало: бросать `UnauthorizedError` (единый ответ против user enumeration, SVC-3 § 9)
-- [ ] 10.4. Реализовать генерацию JWT в `loginUser`: `jsonwebtoken.sign({sub: userId, username}, JWT_SECRET, {expiresIn: "24h"})`; вернуть `{id, username, token}` (deps: 10.3)
-- [ ] 10.5. Создать `src/auth/controllers/authController.ts` — обработчики `register`, `login`, `logout`, `me`; `login` устанавливает httpOnly cookie `token` с флагами `HttpOnly; SameSite=Strict; Path=/; Max-Age=86400`; `logout` очищает cookie `Max-Age=0`; `me` запрашивает профиль с JOIN player_stats (deps: 10.1, 10.2, 10.3, 10.4)
+- [x] 10.1. Создать `src/auth/services/authService.ts` — функция `registerUser(username, password)`: валидация (username: 3–20 символов `[a-zA-Z0-9_]`, password: min 6); при невалидных данных бросать `ValidationError`
+- [x] 10.2. Реализовать в `registerUser`: проверка уникальности username через Prisma; при дублировании бросать `ConflictError`; хеширование пароля bcryptjs (saltRounds=10); Prisma-транзакция: создание `users` + `player_stats` с нулями одновременно (REQ-24, SVC-3 § 9)
+- [x] 10.3. Реализовать функцию `loginUser(username, password)`: найти пользователя по username — если не найден: бросать `UnauthorizedError`; `bcryptjs.compare(password, password_hash)` — если не совпало: бросать `UnauthorizedError` (единый ответ против user enumeration, SVC-3 § 9)
+- [x] 10.4. Реализовать генерацию JWT в `loginUser`: `jsonwebtoken.sign({sub: userId, username}, JWT_SECRET, {expiresIn: "24h"})`; вернуть `{id, username, token}` (deps: 10.3)
+- [x] 10.5. Создать `src/auth/controllers/authController.ts` — обработчики `register`, `login`, `logout`, `me`; `login` устанавливает httpOnly cookie `token` с флагами `HttpOnly; SameSite=Strict; Path=/; Max-Age=86400`; `logout` очищает cookie `Max-Age=0`; `me` запрашивает профиль с JOIN player_stats (deps: 10.1, 10.2, 10.3, 10.4)
 
 #### TASK-11: statsService — атомарное обновление статистики (match-result)
 - **Сложность:** 4/10
@@ -683,9 +683,9 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 11.1. Создать `src/auth/services/statsService.ts` — функция `recordMatchResult(userId, kills, deaths, timePlayed)`: найти `player_stats` по userId через Prisma; при отсутствии бросать `NotFoundError`
-- [ ] 11.2. Реализовать атомарное обновление через Prisma `update` с `increment`: `kills: { increment: kills }`, `deaths: { increment: deaths }`, `time_played: { increment: timePlayed }`, `updated_at: new Date()` — исключает race condition (SVC-3 § 9)
-- [ ] 11.3. Создать `src/auth/controllers/internalController.ts` — обработчик `POST /internal/match-result`: вызывает `statsService.recordMatchResult`, возвращает 200 `{"success": true}`; ошибки 404 и 401 обрабатываются middleware (deps: 11.1, 11.2)
+- [x] 11.1. Создать `src/auth/services/statsService.ts` — функция `recordMatchResult(userId, kills, deaths, timePlayed)`: найти `player_stats` по userId через Prisma; при отсутствии бросать `NotFoundError`
+- [x] 11.2. Реализовать атомарное обновление через Prisma `update` с `increment`: `kills: { increment: kills }`, `deaths: { increment: deaths }`, `time_played: { increment: timePlayed }`, `updated_at: new Date()` — исключает race condition (SVC-3 § 9)
+- [x] 11.3. Создать `src/auth/controllers/internalController.ts` — обработчик `POST /internal/match-result`: вызывает `statsService.recordMatchResult`, возвращает 200 `{"success": true}`; ошибки 404 и 401 обрабатываются middleware (deps: 11.1, 11.2)
 
 #### TASK-12: Unit-тесты authService (валидация, bcrypt, JWT)
 - **Сложность:** 4/10
