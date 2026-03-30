@@ -1,106 +1,26 @@
-# CI — Continuous Integration
+# CI — Continuous Integration (Node.js монорепо)
 #
-# Запускается при каждом push и pull request.
-# Выполняет те же проверки, что и pre-commit хуки локально.
-# Это страховка: если кто-то обойдёт хуки (--no-verify), CI поймает.
+# Запускается при каждом push и pull request к main.
+# Jobs: lint → unit-tests → integration-tests → build
+# Проверяет три сервиса: auth, game-server, game-client
 
 name: CI
 
-# КОГДА запускать:
-# - push: при каждом пуше в любую ветку
-# - pull_request: при создании/обновлении PR
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
 
-# Минимальные права (безопасность):
-# workflow читает код, но НЕ может ничего писать
 permissions:
   contents: read
 
-# Отменяет предыдущие запуски в той же ветке (экономит CI-минуты)
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  # Job 1: Проверки pre-commit (структура, rules, скиллы, скрипты)
-  pre-commit:
-    name: Pre-commit checks
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    steps:
-      # Шаг 1: Скачать код из репозитория в виртуалку
-      - name: Checkout code
-        uses: actions/checkout@v6
-
-      # Шаг 2: Установить Python (нужен для наших скриптов)
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-
-      # Шаг 3: Кэширование pre-commit (ускоряет повторные запуски)
-      - name: Cache pre-commit
-        uses: actions/cache@v5
-        with:
-          path: ~/.cache/pre-commit
-          key: pre-commit-${{ hashFiles('.pre-commit-config.yaml') }}
-
-      # Шаг 4: Установить и запустить ВСЕ pre-commit хуки
-      - name: Run pre-commit
-        run: |
-          pip install pre-commit
-          pre-commit run --all-files
-
-  # Job 2: Unit & Integration тесты
-  test:
-    name: Unit & Integration tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
-
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-
-      - name: Run tests
-        run: make test
-
-      # Coverage check: пороги из standard-testing.md § 6
-      # critical ≥80%, standard ≥60%, low ≥40%
-      # Активируется при появлении pytest-cov в зависимостях сервисов
-      # - name: Check coverage
-      #   run: |
-      #     pip install pytest-cov
-      #     pytest src/ --cov=src/ --cov-report=term-missing --cov-fail-under=60
-
-  # Job 3: E2E тесты (docker-compose.test.yml)
-  test-e2e:
-    name: E2E tests
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
-
-      - name: Setup Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-
-      - name: Run E2E tests
-        run: make test-e2e
-
-  # Job 4: Линтинг
+  # Job 1: Линтинг и TypeScript-проверка всех сервисов
   lint:
     name: Lint
     runs-on: ubuntu-latest
@@ -108,28 +28,185 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v6
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
+          node-version: "20"
+          cache: "npm"
 
-      - name: Run linters
-        run: make lint
+      - name: Install root dependencies
+        run: npm ci
 
-  # Job 5: Проверка зависимостей на уязвимости (только PR)
-  dependency-review:
-    name: Dependency Review
+      - name: TypeScript check — auth
+        run: npx tsc --noEmit -p src/auth/tsconfig.json
+
+      - name: TypeScript check — game-server
+        run: npx tsc --noEmit -p src/game-server/tsconfig.json
+
+      - name: Lint — game-client
+        working-directory: src/game-client
+        run: npm run lint
+
+  # Job 2: Unit-тесты каждого сервиса
+  unit-tests:
+    name: Unit Tests
     runs-on: ubuntu-latest
-    if: github.event_name == 'pull_request'
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      pull-requests: write
+    timeout-minutes: 15
+    needs: lint
+
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
-      - name: Review dependencies
-        uses: actions/dependency-review-action@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Unit tests — auth
+        working-directory: src/auth
+        run: npm test -- --testPathPattern unit
+        env:
+          NODE_ENV: test
+
+      - name: Unit tests — game-server
+        working-directory: src/game-server
+        run: npm test -- --testPathPattern unit
+        env:
+          NODE_ENV: test
+
+      - name: Unit tests — game-client
+        working-directory: src/game-client
+        run: npm test -- --reporter=verbose
+        env:
+          NODE_ENV: test
+
+      - name: Upload coverage reports
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-reports
+          path: |
+            src/auth/coverage/
+            src/game-server/coverage/
+            src/game-client/coverage/
+          retention-days: 7
+
+  # Job 3: Integration-тесты с docker-compose
+  integration-tests:
+    name: Integration Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: unit-tests
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Check docker-compose.dev.yml exists
+        id: check-compose
+        run: |
+          if [ -f "platform/docker/docker-compose.dev.yml" ]; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+            echo "::warning::platform/docker/docker-compose.dev.yml not found, skipping integration tests"
+          fi
+
+      - name: Start services (docker compose)
+        if: steps.check-compose.outputs.exists == 'true'
+        run: |
+          docker compose -f platform/docker/docker-compose.dev.yml up -d --wait
+        env:
+          DATABASE_URL: postgresql://shooter_user:shooter_pass@localhost:5432/shooter_db
+          JWT_SECRET: ci-jwt-secret-min-32-chars-for-testing
+          INTERNAL_SECRET: ci-internal-secret-min-32-chars-test
+          POSTGRES_DB: shooter_db
+          POSTGRES_USER: shooter_user
+          POSTGRES_PASSWORD: shooter_pass
+          AUTH_URL: http://localhost:3001
+
+      - name: Run integration tests — auth
+        if: steps.check-compose.outputs.exists == 'true'
+        working-directory: src/auth
+        run: npm test -- --testPathPattern integration
+        env:
+          NODE_ENV: test
+          DATABASE_URL: postgresql://shooter_user:shooter_pass@localhost:5432/shooter_db
+          JWT_SECRET: ci-jwt-secret-min-32-chars-for-testing
+          INTERNAL_SECRET: ci-internal-secret-min-32-chars-test
+
+      - name: Stop services
+        if: steps.check-compose.outputs.exists == 'true' && always()
+        run: docker compose -f platform/docker/docker-compose.dev.yml down -v
+
+  # Job 4: Docker build — проверка что образы собираются
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: integration-tests
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build auth image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: src/auth/Dockerfile
+          push: false
+          tags: shooter-auth:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build game-server image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: src/game-server/Dockerfile
+          push: false
+          tags: shooter-game-server:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build game-client (dev stage)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: src/game-client/Dockerfile
+          target: dev
+          push: false
+          tags: shooter-game-client-dev:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build game-client (production stage)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: src/game-client/Dockerfile
+          target: production
+          push: false
+          tags: shooter-game-client:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

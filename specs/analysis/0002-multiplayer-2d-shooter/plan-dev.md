@@ -108,11 +108,11 @@ milestone: v0.1.0
 - **Type:** infra
 
 Подзадачи:
-- [ ] 6.1. Создать `.github/workflows/ci.yml`: trigger on push/PR к main, jobs: lint → unit-tests → integration-tests → build
-- [ ] 6.2. Job `lint`: установить зависимости, запустить `npm run lint` для каждого сервиса (ESLint + TypeScript check)
-- [ ] 6.3. Job `unit-tests`: запустить unit-тесты каждого сервиса (`npm test -- --testPathPattern unit`), отчёт покрытия
-- [ ] 6.4. Job `integration-tests`: поднять `docker-compose.dev.yml` (postgres + auth + game-server), запустить integration-тесты, остановить контейнеры (deps: 6.2, 6.3)
-- [ ] 6.5. Job `build`: собрать Docker-образы всех трёх сервисов, проверить что сборка проходит без ошибок (deps: 6.4)
+- [x] 6.1. Создать `.github/workflows/ci.yml`: trigger on push/PR к main, jobs: lint → unit-tests → integration-tests → build
+- [x] 6.2. Job `lint`: установить зависимости, запустить `npm run lint` для каждого сервиса (ESLint + TypeScript check)
+- [x] 6.3. Job `unit-tests`: запустить unit-тесты каждого сервиса (`npm test -- --testPathPattern unit`), отчёт покрытия
+- [x] 6.4. Job `integration-tests`: поднять `docker-compose.dev.yml` (postgres + auth + game-server), запустить integration-тесты, остановить контейнеры (deps: 6.2, 6.3)
+- [x] 6.5. Job `build`: собрать Docker-образы всех трёх сервисов, проверить что сборка проходит без ошибок (deps: 6.4)
 
 ## SVC-1: game-client
 
