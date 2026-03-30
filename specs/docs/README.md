@@ -14,6 +14,9 @@ standard-version: v1.0
 
 | Сервис | Назначение | Технологии | Документ |
 |--------|-----------|-----------|---------|
+| auth | Аутентификация, регистрация, статистика игроков | TypeScript, Node.js, Express, PostgreSQL, Prisma, JWT | [auth.md](auth.md) |
+| game-server | Игровой сервер: состояние, коллизии, tick loop, Socket.IO | TypeScript, Node.js, Socket.IO, Express | [game-server.md](game-server.md) |
+| game-client | Браузерный клиент: Canvas+SVG рендеринг, fog of war, HUD | Vue 3, Vite, TypeScript, Socket.IO client | [game-client.md](game-client.md) |
 | example | Демонстрационный сервис формата документации | Node.js, PostgreSQL | [example.md](example.md) |
 
 ## Системные документы
@@ -57,5 +60,8 @@ specs/docs/
 │   ├── standard-react.md              # Конвенции React
 │   ├── standard-tailwind-css.md       # Конвенции Tailwind CSS (палитра, z-слои, анимации)
 │   └── standard-typescript.md         # Конвенции TypeScript
+├── auth.md                            # Сервис аутентификации и статистики
+├── game-client.md                     # Браузерный клиент игры
+├── game-server.md                     # Игровой сервер
 └── example.md                         # Пример сервисного документа
 ```

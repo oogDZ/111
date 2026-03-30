@@ -1,0 +1,26 @@
+# Общие исключения
+.git/
+.env
+tests/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Node.js
+node_modules/
+dist/
+.next/
+
+# Go
+bin/
+*.exe
+
+# Per-service inclusions (управляется docker-agent)
+!src/auth/**
+!src/game-server/**
+!src/game-client/**

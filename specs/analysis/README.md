@@ -41,7 +41,7 @@ index: specs/README.md
 
 | ID | Тема | Статус | Design | Milestone | Описание |
 |----|------|--------|--------|-----------|----------|
-| — | — | — | — | — | Нет активных цепочек |
+| 0002 | multiplayer-2d-shooter | RUNNING | design.md | v0.1.0 | Многопользовательский 2D top-down шутер |
 
 ---
 
@@ -50,7 +50,7 @@ index: specs/README.md
 <!-- BEGIN:analysis-status -->
 | NNNN | Тема | Disc | Design | P.Test | P.Dev | Review | Branch | Milestone |
 |------|------|------|--------|--------|-------|--------|--------|-----------|
-| 0001 | task-dashboard | RJ | RJ | RJ | RJ | OP | 0001-task-dashboard | v0.1.0 |
+| 0002 | multiplayer-2d-shooter | R | R | R | R | OP | 0002-multiplayer-2d-shooter | v0.1.0 |
 <!-- END:analysis-status -->
 
 *Обновляется через `/analysis-status --update`*
@@ -61,5 +61,6 @@ index: specs/README.md
 
 ```
 specs/analysis/
+├── 0002-multiplayer-2d-shooter/ # Многопользовательский 2D top-down шутер (v0.1.0)
 └── README.md                   # Индекс цепочек
 ```

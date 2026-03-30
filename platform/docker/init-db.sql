@@ -3,3 +3,6 @@
 -- SSOT: specs/docs/.system/infrastructure.md
 
 -- Добавить CREATE DATABASE myapp_{svc} при создании сервиса через analysis chain.
+
+-- auth
+CREATE DATABASE myapp_auth;

@@ -61,6 +61,78 @@ services:
   # Раскомментировать при создании сервиса через analysis chain.
   # Каждый сервис требует Dockerfile: platform/docker/Dockerfile.{svc}
 
+  auth:
+    build:
+      context: ../../src/auth
+      dockerfile: ../../src/auth/Dockerfile
+      target: development
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ../../src/auth:/app
+      - /app/node_modules
+    env_file:
+      - .env
+    # healthcheck:
+    #   test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+    #   interval: 10s
+    #   timeout: 5s
+    #   retries: 3
+    networks:
+      - app-network
+
+  game-server:
+    build:
+      context: ../../src/game-server
+      dockerfile: ../../src/game-server/Dockerfile
+      target: development
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      auth:
+        condition: service_healthy
+    volumes:
+      - ../../src/game-server:/app
+      - /app/node_modules
+    env_file:
+      - .env
+    # healthcheck:
+    #   test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+    #   interval: 10s
+    #   timeout: 5s
+    #   retries: 3
+    networks:
+      - app-network
+
+  game-client:
+    build:
+      context: ../../src/game-client
+      dockerfile: ../../src/game-client/Dockerfile
+      target: development
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    depends_on:
+      game-server:
+        condition: service_healthy
+    volumes:
+      - ../../src/game-client:/app
+      - /app/node_modules
+    env_file:
+      - .env
+    # healthcheck:
+    #   test: ["CMD", "curl", "-f", "http://localhost:5173/health"]
+    #   interval: 10s
+    #   timeout: 5s
+    #   retries: 3
+    networks:
+      - app-network
+
   # notification:
   #   build:
   #     context: ../../src/notification
