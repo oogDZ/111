@@ -360,10 +360,10 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 16.1. Создать `src/game-server/package.json` с зависимостями: socket.io, express (HTTP для health + /internal); devDependencies: typescript, @types/node, @types/express, tsx, jest, @types/jest, ts-jest
-- [ ] 16.2. Создать `src/game-server/tsconfig.json` (extends `../../tsconfig.base.json`), outDir: `dist`, rootDir: `src`, paths: `@shared/game` → `../../shared/game.ts`
-- [ ] 16.3. Создать `src/game-server/index.ts` — точка входа: создать HTTP-сервер через `http.createServer`, attach Socket.IO server, запустить `TickLoop`, слушать на `PORT` из process.env (default 3000)
-- [ ] 16.4. Зарегистрировать в `index.ts` обработчики Socket.IO: `connection` → `connectionHandler`; передать ссылку на `GameState` в handlers
+- [x] 16.1. Создать `src/game-server/package.json` с зависимостями: socket.io, express (HTTP для health + /internal); devDependencies: typescript, @types/node, @types/express, tsx, jest, @types/jest, ts-jest
+- [x] 16.2. Создать `src/game-server/tsconfig.json` (extends `../../tsconfig.base.json`), outDir: `dist`, rootDir: `src`, paths: `@shared/game` → `../../shared/game.ts`
+- [x] 16.3. Создать `src/game-server/src/index.ts` — точка входа: создать HTTP-сервер через `http.createServer`, attach Socket.IO server, запустить `TickLoop`, слушать на `PORT` из process.env (default 3000)
+- [x] 16.4. Зарегистрировать в `index.ts` placeholder для Socket.IO `connection` → подключение `connectionHandler` (заглушка); передача `GameState` — TASK-17+TASK-22
 
 #### TASK-17: GameState — in-memory состояние матча
 - **Сложность:** 4/10
