@@ -748,9 +748,9 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 15.1. Создать `src/auth/tests/integration/rateLimiter.test.ts` — 6 запросов `POST /api/v1/auth/login` с одного IP с неверными credentials (fixture `rate_limit_burst`) — все 6 возвращают 401; 7-й возвращает 429 с `RATE_LIMITED`
-- [ ] 15.2. Тест TC-55: аналогичный тест для `POST /api/v1/auth/register` с fixture `rate_limit_burst_register` — 7-й запрос возвращает 429 (deps: 15.1)
-- [ ] 15.3. Убедиться, что rate limiter сбрасывается между тест-прогонами (инициализация нового экземпляра `RateLimiterMemory` для каждого теста или мокирование времени) (deps: 15.1, 15.2)
+- [x] 15.1. Создать `src/auth/tests/integration/rateLimiter.test.ts` — 6 запросов `POST /api/v1/auth/login` с одного IP с неверными credentials (fixture `rate_limit_burst`) — все 6 возвращают 401; 7-й возвращает 429 с `RATE_LIMITED`
+- [x] 15.2. Тест TC-55: аналогичный тест для `POST /api/v1/auth/register` с fixture `rate_limit_burst_register` — 7-й запрос возвращает 429 (deps: 15.1)
+- [x] 15.3. Убедиться, что rate limiter сбрасывается между тест-прогонами (инициализация нового экземпляра `RateLimiterMemory` для каждого теста или мокирование времени) (deps: 15.1, 15.2)
 
 ## Системные тесты
 
