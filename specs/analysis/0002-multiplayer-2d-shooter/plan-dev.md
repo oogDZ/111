@@ -698,12 +698,12 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 12.1. Создать `src/auth/tests/unit/authService.test.ts` — мокировать Prisma Client; тест TC-40: `registerUser` с username длиной 2 — бросает `ValidationError`
-- [ ] 12.2. Тест TC-41: `registerUser` с username "user@name" — бросает `ValidationError`; TC-42: password длиной 5 — бросает `ValidationError`
-- [ ] 12.3. Тест TC-45: `loginUser` с неверным паролем — бросает `UnauthorizedError`; TC-46: `loginUser` с несуществующим username — бросает тот же `UnauthorizedError` (идентичный ответ)
-- [ ] 12.4. Тест TC-47: после `registerUser` поле `password_hash` содержит bcrypt-хеш (60 символов); открытый пароль не присутствует ни в одном поле (deps: 12.1)
-- [ ] 12.5. Тест TC-57: `loginUser` генерирует JWT с claims `{sub: userId, username}`, срок действия 24h; истёкший токен не принимается `jwtAuth` middleware (deps: 12.3)
-- [ ] 12.6. Тесты TC-50, TC-52, TC-53: `jwtAuth` middleware с невалидным JWT → 401; `internalAuth` с неверным секретом → 401; `statsService.recordMatchResult` с несуществующим userId → `NotFoundError` (deps: 12.1)
+- [x] 12.1. Создать `src/auth/tests/unit/authService.test.ts` — мокировать Prisma Client; тест TC-40: `registerUser` с username длиной 2 — бросает `ValidationError`
+- [x] 12.2. Тест TC-41: `registerUser` с username "user@name" — бросает `ValidationError`; TC-42: password длиной 5 — бросает `ValidationError`
+- [x] 12.3. Тест TC-45: `loginUser` с неверным паролем — бросает `UnauthorizedError`; TC-46: `loginUser` с несуществующим username — бросает тот же `UnauthorizedError` (идентичный ответ)
+- [x] 12.4. Тест TC-47: после `registerUser` поле `password_hash` содержит bcrypt-хеш (60 символов); открытый пароль не присутствует ни в одном поле (deps: 12.1)
+- [x] 12.5. Тест TC-57: `loginUser` генерирует JWT с claims `{sub: userId, username}`, срок действия 24h; истёкший токен не принимается `jwtAuth` middleware (deps: 12.3)
+- [x] 12.6. Тесты TC-50, TC-52, TC-53: `jwtAuth` middleware с невалидным JWT → 401; `internalAuth` с неверным секретом → 401; `statsService.recordMatchResult` с несуществующим userId → `NotFoundError` (deps: 12.1)
 
 #### TASK-13: Integration-тесты register и login (PostgreSQL)
 - **Сложность:** 5/10
