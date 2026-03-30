@@ -37,7 +37,11 @@
       "^.+\\.tsx?$": ["ts-jest", {
         "tsconfig": {
           "module": "CommonJS",
-          "moduleResolution": "node"
+          "moduleResolution": "node",
+          "baseUrl": ".",
+          "paths": {
+            "@shared/game": ["../../shared/game.ts"]
+          }
         }
       }]
     }

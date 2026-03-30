@@ -145,11 +145,11 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 34.1. Создать `src/game-client/stores/gameStore.ts` — Pinia store `useGameStore`: state: `players: Player[]`, `projectiles: Projectile[]`, `walls: Wall[]`, `leaderboard: LeaderboardEntry[]`, `localPlayerId: string | null`, `connected: boolean`; использовать типы из `@shared/game`
-- [ ] 34.2. Добавить в gameStore actions: `applyGameState(payload)`, `applyDelta(payload)` — обновление players/projectiles/leaderboard из сервера; `removePlayer(playerId)` — удаление SVG-элемента при `playerLeft`
-- [ ] 34.3. Создать `src/game-client/stores/authStore.ts` — Pinia store `useAuthStore`: state: `user: {id, username} | null`, `guestId: string | null`, `isGuest: boolean`; action `initGuestSession()`: генерировать UUID через `crypto.randomUUID()`, сохранять в sessionStorage; `loadFromSession()` — восстановить guestId при повторной инициализации
-- [ ] 34.4. Создать `src/game-client/composables/useSocket.ts` — инициализировать `socket = io(url, { query: { guestId } })` при гостевом режиме; подписаться на события: `gameState` → `gameStore.applyGameState`, `gameStateDelta` → `gameStore.applyDelta`, `playerSpawned` → добавить в store, `playerLeft` → `gameStore.removePlayer`, `playerHit`/`playerDied` → emit событие через mitt или store action; экспортировать `socket` и `connect()`
-- [ ] 34.5. Реализовать обработку `error({code: "ROOM_FULL"})` в useSocket.ts: установить флаг `roomFull: true` в gameStore; отобразить пользователю сообщение «Комната полна» (deps: 34.4)
+- [x] 34.1. Создать `src/game-client/stores/gameStore.ts` — Pinia store `useGameStore`: state: `players: Player[]`, `projectiles: Projectile[]`, `walls: Wall[]`, `leaderboard: LeaderboardEntry[]`, `localPlayerId: string | null`, `connected: boolean`; использовать типы из `@shared/game`
+- [x] 34.2. Добавить в gameStore actions: `applyGameState(payload)`, `applyDelta(payload)` — обновление players/projectiles/leaderboard из сервера; `removePlayer(playerId)` — удаление SVG-элемента при `playerLeft`
+- [x] 34.3. Создать `src/game-client/stores/authStore.ts` — Pinia store `useAuthStore`: state: `user: {id, username} | null`, `guestId: string | null`, `isGuest: boolean`; action `initGuestSession()`: генерировать UUID через `crypto.randomUUID()`, сохранять в sessionStorage; `loadFromSession()` — восстановить guestId при повторной инициализации
+- [x] 34.4. Создать `src/game-client/composables/useSocket.ts` — инициализировать `socket = io(url, { query: { guestId } })` при гостевом режиме; подписаться на события: `gameState` → `gameStore.applyGameState`, `gameStateDelta` → `gameStore.applyDelta`, `playerSpawned` → добавить в store, `playerLeft` → `gameStore.removePlayer`, `playerHit`/`playerDied` → emit событие через mitt или store action; экспортировать `socket` и `connect()`
+- [x] 34.5. Реализовать обработку `error({code: "ROOM_FULL"})` в useSocket.ts: установить флаг `roomFull: true` в gameStore; отобразить пользователю сообщение «Комната полна» (deps: 34.4)
 
 #### TASK-35: useGameInput composable (WASD + мышь + Q)
 - **Сложность:** 5/10
