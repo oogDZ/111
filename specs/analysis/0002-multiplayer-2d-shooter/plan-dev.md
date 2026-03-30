@@ -452,11 +452,11 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 22.1. Создать `src/game-server/handlers/connectionHandler.ts` — обработчик события `connection`: создать `PlayerState` с `id: socket.id`, привязать userId/guestId через `jwtVerify`, выбрать spawn-точку через `MapConfig.getSpawnPoint`, добавить в `gameState.addPlayer`
-- [ ] 22.2. Реализовать отправку `gameState` новому игроку: emit `gameState({players: [...], walls: WALLS})`, broadcast остальным `playerSpawned({playerId, class: null, x, y, hp})` (ожидаем `playerJoin`)
-- [ ] 22.3. Обработать событие `playerJoin({class, name})`: обновить класс и характеристики из `ClassConfig`, установить `hp = maxHp`, emit broadcast `playerSpawned({playerId, class, x, y, hp})`
-- [ ] 22.4. Обработать событие `disconnect`: вызвать `gameState.removePlayer(socket.id)`, рассчитать `timePlayed = now - joinedAt`; если `userId !== null` — вызвать `authService.reportMatchResult(userId, kills, deaths, timePlayed)` async с retry; broadcast `playerLeft({playerId})`
-- [ ] 22.5. Реализовать лимит максимального числа игроков (REQ-27): при подключении 21-го игрока — emit `error({code: "ROOM_FULL"})` и вызвать `socket.disconnect()` (deps: 22.1)
+- [x] 22.1. Создать `src/game-server/handlers/connectionHandler.ts` — обработчик события `connection`: создать `PlayerState` с `id: socket.id`, привязать userId/guestId через `jwtVerify`, выбрать spawn-точку через `MapConfig.getSpawnPoint`, добавить в `gameState.addPlayer`
+- [x] 22.2. Реализовать отправку `gameState` новому игроку: emit `gameState({players: [...], walls: WALLS})`, broadcast остальным `playerSpawned({playerId, class: null, x, y, hp})` (ожидаем `playerJoin`)
+- [x] 22.3. Обработать событие `playerJoin({class, name})`: обновить класс и характеристики из `ClassConfig`, установить `hp = maxHp`, emit broadcast `playerSpawned({playerId, class, x, y, hp})`
+- [x] 22.4. Обработать событие `disconnect`: вызвать `gameState.removePlayer(socket.id)`, рассчитать `timePlayed = now - joinedAt`; если `userId !== null` — вызвать `authService.reportMatchResult(userId, kills, deaths, timePlayed)` async с retry; broadcast `playerLeft({playerId})`
+- [x] 22.5. Реализовать лимит максимального числа игроков (REQ-27): при подключении 21-го игрока — emit `error({code: "ROOM_FULL"})` и вызвать `socket.disconnect()` (deps: 22.1)
 
 #### TASK-23: inputHandler — playerMove, playerShoot, playerAbility, playerRespawn
 - **Сложность:** 6/10
