@@ -500,10 +500,10 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 25.1. Создать `src/game-server/tests/unit/physicsEngine.test.ts` — тест TC-23: `checkProjectileWallCollision` с `projectile_wall_collision` fixture — возвращает `true`, снаряд уничтожается, урон не начисляется
-- [ ] 25.2. Тест TC-24: `checkProjectilePlayerCollision` с `projectile_player_collision` fixture — возвращает `true`, урон 10 начисляется, HP обновляется; снаряд `ownerId === targetId` — коллизия не засчитывается
-- [ ] 25.3. Тест TC-25: снаряд типа `"sniper"` имеет `damage: 20` и `speed: 56`; при попадании в игрока урон 20 начисляется (использовать `sniper_projectile` fixture)
-- [ ] 25.4. Тест TC-27 (dash): `checkDashCollision` — dash не проходит сквозь стену; позиция корректируется до границы стены; без стен — позиция = `pos + 150`
+- [x] 25.1. Создать `src/game-server/tests/unit/physicsEngine.test.ts` — тест TC-23: `checkProjectileWallCollision` с `projectile_wall_collision` fixture — возвращает `true`, снаряд уничтожается, урон не начисляется
+- [x] 25.2. Тест TC-24: `checkProjectilePlayerCollision` с `projectile_player_collision` fixture — возвращает `true`, урон 10 начисляется, HP обновляется; снаряд `ownerId === targetId` — коллизия не засчитывается
+- [x] 25.3. Тест TC-25: снаряд типа `"sniper"` имеет `damage: 20` и `speed: 56`; при попадании в игрока урон 20 начисляется (использовать `sniper_projectile` fixture)
+- [x] 25.4. Тест TC-27 (dash): `checkDashCollision` — dash не проходит сквозь стену; позиция корректируется до границы стены; без стен — позиция = `pos + 150`
 
 #### TASK-26: Unit-тесты GameState (PlayerState, leaderboard, buildDelta)
 - **Сложность:** 3/10
@@ -544,10 +544,10 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 28.1. Создать `src/game-server/tests/unit/tickLoop.test.ts` — тест TC-22: мокировать `setInterval`; за 1000ms (20 тиков × 50ms) `tick` вызван ровно 20 раз; использовать `jest.useFakeTimers()` и fixture `tick_loop_config`
-- [ ] 28.2. Тест TC-26: смоделировать `playerAbility({class: "tank"})` с fixture `tank_laser_ability` — через 1000ms (fake timers) выполняется ray-cast; игроки на луче получают урон `10 * 3 = 30`; кулдаун устанавливается 5000ms; broadcast `playerHit` эмитируется для каждого задетого (mock `io.emit`)
-- [ ] 28.3. Тест TC-28: повторный `playerAbility` при активном кулдауне (fixture `ability_on_cooldown`) — игнорируется, кулдаун не сбрасывается, эффект не применяется
-- [ ] 28.4. Тест TC-37: disconnect во время зарядки лазера (fixture `disconnect_during_ability`) — `clearTimeout` вызван, `gameState` не содержит зависших снарядов после удаления игрока
+- [x] 28.1. Создать `src/game-server/tests/unit/tickLoop.test.ts` — тест TC-22: мокировать `setInterval`; за 1000ms (20 тиков × 50ms) `tick` вызван ровно 20 раз; использовать `jest.useFakeTimers()` и fixture `tick_loop_config`
+- [x] 28.2. Тест TC-26: смоделировать `playerAbility({class: "tank"})` с fixture `tank_laser_ability` — через 1000ms (fake timers) выполняется ray-cast; игроки на луче получают урон `10 * 3 = 30`; кулдаун устанавливается 5000ms; broadcast `playerHit` эмитируется для каждого задетого (mock `io.emit`)
+- [x] 28.3. Тест TC-28: повторный `playerAbility` при активном кулдауне (fixture `ability_on_cooldown`) — игнорируется, кулдаун не сбрасывается, эффект не применяется
+- [x] 28.4. Тест TC-37: disconnect во время зарядки лазера (fixture `disconnect_during_ability`) — `clearTimeout` вызван, `gameState` не содержит зависших снарядов после удаления игрока
 
 #### TASK-29: Integration-тест подключения и tick loop (in-memory)
 - **Сложность:** 5/10
@@ -574,11 +574,11 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 30.1. Создать `src/game-server/tests/integration/gameplay.test.ts` — поднять Socket.IO сервер в памяти; подключить двух клиентов; первый выполняет `playerJoin({class: "sniper", name: "P1"})`, второй — `playerJoin({class: "tank", name: "P2"})`
-- [ ] 30.2. Тест TC-24: первый клиент отправляет `playerShoot` направленный в игрока P2 — через ≤ 3 тиков второй клиент получает `playerHit({victimId: P2, damage: 10, ...})`; HP P2 уменьшается
-- [ ] 30.3. Тест TC-29: продолжать стрельбу до HP <= 0 — оба клиента получают `playerDied({victimId: P2, killerId: P1})`; leaderboard P1 имеет kills: 1; `gameState` обновлён корректно
-- [ ] 30.4. Тест TC-30: после `playerDied` второй клиент отправляет `playerRespawn({class: "sniper"})` — оба клиента получают `playerSpawned({playerId: P2, class: "sniper", hp: 100})`
-- [ ] 30.5. Тест TC-36: 20 клиентов подключаются одновременно (используя `Promise.all`) с fixture `concurrent_20_players` — все получают корректный `gameState`; нет race condition (deps: 30.1)
+- [x] 30.1. Создать `src/game-server/tests/integration/gameplay.test.ts` — поднять Socket.IO сервер в памяти; подключить двух клиентов; первый выполняет `playerJoin({class: "sniper", name: "P1"})`, второй — `playerJoin({class: "tank", name: "P2"})`
+- [x] 30.2. Тест TC-24: первый клиент отправляет `playerShoot` направленный в игрока P2 — через ≤ 3 тиков второй клиент получает `playerHit({victimId: P2, damage: 10, ...})`; HP P2 уменьшается
+- [x] 30.3. Тест TC-29: продолжать стрельбу до HP <= 0 — оба клиента получают `playerDied({victimId: P2, killerId: P1})`; leaderboard P1 имеет kills: 1; `gameState` обновлён корректно
+- [x] 30.4. Тест TC-30: после `playerDied` второй клиент отправляет `playerRespawn({class: "sniper"})` — оба клиента получают `playerSpawned({playerId: P2, class: "sniper", hp: 100})`
+- [x] 30.5. Тест TC-36: 20 клиентов подключаются одновременно (используя `Promise.all`) с fixture `concurrent_20_players` — все получают корректный `gameState`; нет race condition (deps: 30.1)
 
 #### TASK-31: Integration-тест disconnect авторизованного игрока и retry к auth
 - **Сложность:** 5/10
@@ -604,9 +604,9 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 32.1. Создать `src/game-server/tests/load/broadcast.test.ts` — поднять Socket.IO сервер; подключить 20 клиентов с fixture `tick_broadcast_load`; запустить TickLoop на 60 секунд
-- [ ] 32.2. Измерить время формирования дельты: записывать timestamp начала и конца `buildDelta()` + emit; проверить, что задержка < 10ms (TC-38) на каждом тике
-- [ ] 32.3. Тест TC-36: проверить, что все 20 клиентов получают каждый `gameStateDelta` в течение 100ms от начала тика; использовать Promise-массив с таймаутами (deps: 32.1)
+- [x] 32.1. Создать `src/game-server/tests/load/broadcast.test.ts` — поднять Socket.IO сервер; подключить 20 клиентов с fixture `tick_broadcast_load`; запустить TickLoop на 60 секунд
+- [x] 32.2. Измерить время формирования дельты: записывать timestamp начала и конца `buildDelta()` + emit; проверить, что задержка < 10ms (TC-38) на каждом тике
+- [x] 32.3. Тест TC-36: проверить, что все 20 клиентов получают каждый `gameStateDelta` в течение 100ms от начала тика; использовать Promise-массив с таймаутами (deps: 32.1)
 
 ## SVC-3: auth
 
