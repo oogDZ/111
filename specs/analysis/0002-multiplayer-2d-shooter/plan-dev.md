@@ -344,9 +344,9 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 47.1. Создать `src/game-client/tests/integration/guestConnection.test.ts` — поднять реальный game-server Socket.IO в памяти (как в TASK-29); инициализировать useSocket с `guestId` из fixture `guest_session`
-- [ ] 47.2. Тест TC-2: `socket.connect()` без JWT cookie → соединение устанавливается; в течение 500ms клиент получает событие `gameState` с `{players: [], walls: [...]}` из game-server (deps: 47.1)
-- [ ] 47.3. Тест TC-3: после получения `gameState` → `gameStore.connected = true`; `ClassSelectScreen` отображается (три опции: Снайпер, Танк, Штурмовик) (deps: 47.2)
+- [x] 47.1. Создать `src/game-client/tests/integration/guestConnection.test.ts` — поднять реальный game-server Socket.IO в памяти (как в TASK-29); инициализировать useSocket с `guestId` из fixture `guest_session`
+- [x] 47.2. Тест TC-2: `socket.connect()` без JWT cookie → соединение устанавливается; в течение 500ms клиент получает событие `gameState` с `{players: [], walls: [...]}` из game-server (deps: 47.1)
+- [x] 47.3. Тест TC-3: после получения `gameState` → `gameStore.connected = true`; `ClassSelectScreen` отображается (три опции: Снайпер, Танк, Штурмовик) (deps: 47.2)
 
 ## SVC-2: game-server
 
