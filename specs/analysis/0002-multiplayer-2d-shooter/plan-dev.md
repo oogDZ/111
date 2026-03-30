@@ -715,13 +715,13 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 13.1. Создать `src/auth/tests/integration/auth.test.ts` — настроить supertest с реальным Express app и тестовой PostgreSQL (из docker-compose); перед каждым тестом очищать таблицы `users`, `player_stats`
-- [ ] 13.2. Тест TC-39: `POST /api/v1/auth/register` с `valid_register` — ответ 201 с `{id, username}`; записи в `users` и `player_stats` (нули) созданы транзакционно в БД
-- [ ] 13.3. Тест TC-43: `POST /api/v1/auth/register` с `duplicate_username` (второй раз тот же username) — ответ 409 с `CONFLICT`; в `users` только одна запись
-- [ ] 13.4. Тест TC-44: `POST /api/v1/auth/login` с `valid_login` — ответ 200 с `{id, username}` и Set-Cookie `token=<JWT>; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400`
-- [ ] 13.5. Тест TC-48: `POST /api/v1/auth/logout` — ответ 200, Set-Cookie с `Max-Age=0`; повторный вызов без cookie возвращает 200 (идемпотентен)
-- [ ] 13.6. Тест TC-49: `GET /api/v1/auth/me` с валидным JWT cookie (после login) — ответ 200 с `{id, username, stats: {kills, deaths, timePlayed}}`
-- [ ] 13.7. Тест TC-58: `GET /api/v1/auth/me` после register (нет матчей) — `stats: {kills: 0, deaths: 0, timePlayed: 0}` (deps: 13.2, 13.6)
+- [x] 13.1. Создать `src/auth/tests/integration/auth.test.ts` — настроить supertest с реальным Express app и тестовой PostgreSQL (из docker-compose); перед каждым тестом очищать таблицы `users`, `player_stats`
+- [x] 13.2. Тест TC-39: `POST /api/v1/auth/register` с `valid_register` — ответ 201 с `{id, username}`; записи в `users` и `player_stats` (нули) созданы транзакционно в БД
+- [x] 13.3. Тест TC-43: `POST /api/v1/auth/register` с `duplicate_username` (второй раз тот же username) — ответ 409 с `CONFLICT`; в `users` только одна запись
+- [x] 13.4. Тест TC-44: `POST /api/v1/auth/login` с `valid_login` — ответ 200 с `{id, username}` и Set-Cookie `token=<JWT>; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400`
+- [x] 13.5. Тест TC-48: `POST /api/v1/auth/logout` — ответ 200, Set-Cookie с `Max-Age=0`; повторный вызов без cookie возвращает 200 (идемпотентен)
+- [x] 13.6. Тест TC-49: `GET /api/v1/auth/me` с валидным JWT cookie (после login) — ответ 200 с `{id, username, stats: {kills, deaths, timePlayed}}`
+- [x] 13.7. Тест TC-58: `GET /api/v1/auth/me` после register (нет матчей) — `stats: {kills: 0, deaths: 0, timePlayed: 0}` (deps: 13.2, 13.6)
 
 #### TASK-14: Integration-тесты match-result и статистики (PostgreSQL)
 - **Сложность:** 4/10
@@ -733,11 +733,11 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 14.1. Создать `src/auth/tests/integration/matchResult.test.ts` — настроить supertest с реальным Express app и тестовой PostgreSQL; перед каждым тестом создавать тестового пользователя через `registerUser`
-- [ ] 14.2. Тест TC-51: `POST /internal/match-result` с корректным `X-Internal-Secret` и `match_result_payload` — ответ 200; `player_stats` обновлены (kills += 5, deaths += 2, timePlayed += 300)
-- [ ] 14.3. Тест TC-52: `POST /internal/match-result` с `match_result_invalid_secret` — ответ 401; статистика не изменяется (deps: 14.2)
-- [ ] 14.4. Тест TC-53: `POST /internal/match-result` с `match_result_unknown_user` — ответ 404 с `NOT_FOUND`; статистика не изменяется
-- [ ] 14.5. Тест TC-56: два параллельных `POST /internal/match-result` для одного userId (`concurrent_match_results`) — оба успешны, итоговая статистика = сумма обоих (race condition отсутствует благодаря Prisma increment) (deps: 14.2)
+- [x] 14.1. Создать `src/auth/tests/integration/matchResult.test.ts` — настроить supertest с реальным Express app и тестовой PostgreSQL; перед каждым тестом создавать тестового пользователя через `registerUser`
+- [x] 14.2. Тест TC-51: `POST /internal/match-result` с корректным `X-Internal-Secret` и `match_result_payload` — ответ 200; `player_stats` обновлены (kills += 5, deaths += 2, timePlayed += 300)
+- [x] 14.3. Тест TC-52: `POST /internal/match-result` с `match_result_invalid_secret` — ответ 401; статистика не изменяется (deps: 14.2)
+- [x] 14.4. Тест TC-53: `POST /internal/match-result` с `match_result_unknown_user` — ответ 404 с `NOT_FOUND`; статистика не изменяется
+- [x] 14.5. Тест TC-56: два параллельных `POST /internal/match-result` для одного userId (`concurrent_match_results`) — оба успешны, итоговая статистика = сумма обоих (race condition отсутствует благодаря Prisma increment) (deps: 14.2)
 
 #### TASK-15: Integration-тест rate limiting (login и register)
 - **Сложность:** 3/10
