@@ -853,9 +853,9 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 54.1. Создать `tests/e2e/specs/deathRespawn.spec.ts` — повторять `playerShoot` от P1 к P2 (fixture `e2e_death_respawn`) до получения события `playerDied`; таймаут теста 30s (deps: предыдущие подзадачи)
-- [ ] 54.2. Проверить: оба клиента получили `playerDied({victimId: P2, killerId: P1})`; в браузере P2 — `data-testid="death-overlay"` отображается (через Playwright page); кнопка «Возродиться» недоступна первые 30с (deps: 54.1)
-- [ ] 54.3. Эмулировать истечение 30 секунд через socketHelper fake timers; P2 отправляет `playerRespawn({class: "tank"})`; оба клиента получают `playerSpawned` с `hp: 200` (Танк) (deps: 54.2)
+- [x] 54.1. Создать `tests/e2e/specs/deathRespawn.spec.ts` — повторять `playerShoot` от P1 к P2 (fixture `e2e_death_respawn`) до получения события `playerDied`; таймаут теста 30s (deps: предыдущие подзадачи)
+- [x] 54.2. Проверить: оба клиента получили `playerDied({victimId: P2, killerId: P1})`; в браузере P2 — `data-testid="death-overlay"` отображается (через Playwright page); кнопка «Возродиться» недоступна первые 30с (deps: 54.1)
+- [x] 54.3. Эмулировать истечение 30 секунд через socketHelper fake timers; P2 отправляет `playerRespawn({class: "tank"})`; оба клиента получают `playerSpawned` с `hp: 200` (Танк) (deps: 54.2)
 
 #### TASK-55: E2E-тест disconnect (TC-65)
 - **Сложность:** 4/10
@@ -867,9 +867,9 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 55.1. Создать `tests/e2e/specs/disconnect.spec.ts` — подключить двух гостевых клиентов (fixture `e2e_disconnect`); оба получают `gameState` и `playerSpawned` (deps: предыдущие подзадачи)
-- [ ] 55.2. P2 вызывает `socket.disconnect()` после 5 секунд; P1 получает `playerLeft({playerId: P2_id})` в течение 2 секунд (deps: 55.1)
-- [ ] 55.3. Проверить через socketHelper: P1 получил `playerLeft`; в gameState сервера отсутствует P2 (дополнительный клиент-наблюдатель запрашивает состояние) (deps: 55.2)
+- [x] 55.1. Создать `tests/e2e/specs/disconnect.spec.ts` — подключить двух гостевых клиентов (fixture `e2e_disconnect`); оба получают `gameState` и `playerSpawned` (deps: предыдущие подзадачи)
+- [x] 55.2. P2 вызывает `socket.disconnect()` после 5 секунд; P1 получает `playerLeft({playerId: P2_id})` в течение 2 секунд (deps: 55.1)
+- [x] 55.3. Проверить через socketHelper: P1 получил `playerLeft`; в gameState сервера отсутствует P2 (дополнительный клиент-наблюдатель запрашивает состояние) (deps: 55.2)
 
 #### TASK-56: Integration-тест записи статистики (TC-66)
 - **Сложность:** 5/10
@@ -881,9 +881,9 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 56.1. Создать `tests/e2e/specs/statsRecord.spec.ts` — зарегистрировать и залогинить пользователя (fixture `e2e_stats_record`); подключить Socket.IO клиент с JWT cookie через socketHelper (deps: предыдущие подзадачи)
-- [ ] 56.2. Симулировать 5 kills и 2 deaths путём отправки `POST /internal/match-result` напрямую с корректным `X-Internal-Secret` и fixture данными `{userId, kills: 5, deaths: 2, timePlayed: 300}` (deps: 56.1)
-- [ ] 56.3. Вызвать `GET /api/v1/auth/me` с JWT cookie → проверить `stats.kills === 5`, `stats.deaths === 2`, `stats.timePlayed === 300` (deps: 56.2)
+- [x] 56.1. Создать `tests/e2e/specs/statsRecord.spec.ts` — зарегистрировать и залогинить пользователя (fixture `e2e_stats_record`); подключить Socket.IO клиент с JWT cookie через socketHelper (deps: предыдущие подзадачи)
+- [x] 56.2. Симулировать 5 kills и 2 deaths путём отправки `POST /internal/match-result` напрямую с корректным `X-Internal-Secret` и fixture данными `{userId, kills: 5, deaths: 2, timePlayed: 300}` (deps: 56.1)
+- [x] 56.3. Вызвать `GET /api/v1/auth/me` с JWT cookie → проверить `stats.kills === 5`, `stats.deaths === 2`, `stats.timePlayed === 300` (deps: 56.2)
 
 #### TASK-57: E2E-тест полного flow (TC-67)
 - **Сложность:** 7/10
