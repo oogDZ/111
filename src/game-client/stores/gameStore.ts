@@ -7,6 +7,7 @@ import type {
   LeaderboardEntry,
   GameStatePayload,
   GameStateDeltaPayload,
+  PlayerSpawnedPayload,
 } from '@shared/game';
 
 /** Local snapshot of game state (in-memory, received from game-server). */
@@ -41,13 +42,14 @@ export const useGameStore = defineStore('game', {
     /**
      * Apply delta update (20 tps from server).
      * Merges player position/hp deltas into existing players array.
+     * Leaderboard is sorted by kills DESC after each delta.
      */
     applyDelta(payload: GameStateDeltaPayload): void {
       for (const delta of payload.players) {
         this._mergePlayerDelta(delta);
       }
       this.projectiles = payload.projectiles;
-      this.leaderboard = payload.leaderboard;
+      this.leaderboard = [...payload.leaderboard].sort((a, b) => b.kills - a.kills);
     },
 
     /**
@@ -56,6 +58,29 @@ export const useGameStore = defineStore('game', {
      */
     removePlayer(playerId: string): void {
       this.players = this.players.filter((p) => p.id !== playerId);
+    },
+
+    /**
+     * Add or update a player when they spawn/respawn.
+     * If a player with the same id already exists, it is replaced.
+     */
+    addPlayer(payload: PlayerSpawnedPayload): void {
+      const spawned: Player = {
+        id: payload.playerId,
+        name: '',
+        class: payload.class,
+        x: payload.x,
+        y: payload.y,
+        angle: 0,
+        hp: payload.hp,
+        maxHp: payload.hp,
+      };
+      const index = this.players.findIndex((p) => p.id === payload.playerId);
+      if (index !== -1) {
+        this.players[index] = spawned;
+      } else {
+        this.players.push(spawned);
+      }
     },
 
     /** Merge a delta update into the matching player. */
