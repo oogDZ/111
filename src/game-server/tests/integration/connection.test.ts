@@ -1,6 +1,7 @@
 // Integration tests for connectionHandler
 // TC-19: клиент подключается → gameState с players и walls, broadcast playerSpawned
 // TC-20: JWT клиент → userId привязан к PlayerState; без JWT — guestId
+// TC-22: TickLoop broadcast — клиент получает gameStateDelta 20 ± 1 раз за 1 секунду
 // TC-33: disconnect → PlayerState удалён, broadcast playerLeft, timePlayed рассчитан
 // TC-34: авторизованный disconnect → reportMatchResult вызван; гостевой — не вызван
 // TC-37: disconnect во время зарядки лазера → clearTimeout(chargeTimeout)
@@ -19,6 +20,7 @@ import http from "node:http";
 import { Server as SocketIOServer } from "socket.io";
 import { io as ClientIO, Socket as ClientSocket } from "socket.io-client";
 import { GameState, MAX_PLAYERS } from "../../src/game/GameState";
+import { TickLoop } from "../../src/game/TickLoop";
 import { connectionHandler } from "../../src/handlers/connectionHandler";
 import { reportMatchResult } from "../../src/services/authService";
 import { extractUserFromHandshake } from "../../src/middleware/jwtVerify";
@@ -36,6 +38,7 @@ interface TestServer {
   io: SocketIOServer;
   gameState: GameState;
   port: number;
+  tickLoop?: TickLoop;
 }
 
 function createTestServer(): Promise<TestServer> {
@@ -55,8 +58,30 @@ function createTestServer(): Promise<TestServer> {
   });
 }
 
+function createTestServerWithTickLoop(): Promise<TestServer> {
+  return new Promise((resolve) => {
+    const httpSrv = http.createServer();
+    const gameState = new GameState();
+    const ioSrv = new SocketIOServer(httpSrv, { cors: { origin: "*" } });
+    const tickLoop = new TickLoop();
+
+    ioSrv.on("connection", (socket) => {
+      connectionHandler(socket, gameState, ioSrv);
+    });
+
+    httpSrv.listen(0, () => {
+      const addr = httpSrv.address() as { port: number };
+      tickLoop.start(gameState, ioSrv);
+      resolve({ httpServer: httpSrv, io: ioSrv, gameState, port: addr.port, tickLoop });
+    });
+  });
+}
+
 function closeTestServer(srv: TestServer): Promise<void> {
   return new Promise((resolve) => {
+    if (srv.tickLoop !== undefined) {
+      srv.tickLoop.stop();
+    }
     srv.io.close(() => {
       srv.httpServer.close(() => resolve());
     });
@@ -142,6 +167,70 @@ describe("TC-19 — connection: gameState + playerSpawned broadcast", () => {
       });
     });
   });
+});
+
+// ---------------------------------------------------------------------------
+// TC-22: TickLoop broadcast — gameStateDelta received 20 ± 1 times in 1 second
+// ---------------------------------------------------------------------------
+
+describe("TC-22 — TickLoop broadcast: gameStateDelta at 20 tps", () => {
+  let srv: TestServer;
+
+  beforeEach(async () => {
+    srv = await createTestServerWithTickLoop();
+  });
+
+  afterEach(async () => {
+    await closeTestServer(srv);
+  });
+
+  it("client receives gameStateDelta approximately 20 times in 1 second", (done) => {
+    const client = connectClient(srv.port);
+    const receivedAt: number[] = [];
+
+    client.connect();
+
+    client.once("gameState", () => {
+      client.on("gameStateDelta", () => {
+        receivedAt.push(Date.now());
+      });
+
+      setTimeout(() => {
+        client.disconnect();
+
+        const count = receivedAt.length;
+        expect(count).toBeGreaterThanOrEqual(19);
+        expect(count).toBeLessThanOrEqual(21);
+        done();
+      }, 1000);
+    });
+  }, 5000);
+
+  it("interval between consecutive gameStateDelta events does not exceed 55ms", (done) => {
+    const client = connectClient(srv.port);
+    const receivedAt: number[] = [];
+
+    client.connect();
+
+    client.once("gameState", () => {
+      client.on("gameStateDelta", () => {
+        receivedAt.push(Date.now());
+      });
+
+      setTimeout(() => {
+        client.disconnect();
+
+        // Need at least 2 events to compare intervals
+        expect(receivedAt.length).toBeGreaterThanOrEqual(2);
+
+        for (let i = 1; i < receivedAt.length; i++) {
+          const interval = receivedAt[i]! - receivedAt[i - 1]!;
+          expect(interval).toBeLessThanOrEqual(55);
+        }
+        done();
+      }, 1000);
+    });
+  }, 5000);
 });
 
 // ---------------------------------------------------------------------------
