@@ -375,11 +375,11 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 17.1. Создать `src/game-server/game/GameState.ts` — класс `GameState` с полями: `players: Map<string, PlayerState>`, `projectiles: Map<string, Projectile>`, `leaderboard: LeaderboardEntry[]`; использовать типы из `@shared/game`
-- [ ] 17.2. Реализовать методы `addPlayer(socketId, playerState)`, `removePlayer(socketId)`, `getPlayer(socketId)`, `getAllPlayers()` — thread-safe работа с `Map`
-- [ ] 17.3. Реализовать методы `addProjectile(projectile)`, `removeProjectile(id)`, `getAllProjectiles()`
-- [ ] 17.4. Реализовать метод `updateLeaderboard()` — пересчёт `leaderboard` из `players` по `kills` DESC; вызывается после каждой смерти
-- [ ] 17.5. Реализовать метод `buildDelta()` — формирует `GameStateDeltaPayload` для broadcast: `{players: PlayerDelta[], projectiles: Projectile[], leaderboard: LeaderboardEntry[]}` (deps: 17.1, 17.4)
+- [x] 17.1. Создать `src/game-server/game/GameState.ts` — класс `GameState` с полями: `players: Map<string, PlayerState>`, `projectiles: Map<string, Projectile>`, `leaderboard: LeaderboardEntry[]`; использовать типы из `@shared/game`
+- [x] 17.2. Реализовать методы `addPlayer(socketId, playerState)`, `removePlayer(socketId)`, `getPlayer(socketId)`, `getAllPlayers()` — thread-safe работа с `Map`
+- [x] 17.3. Реализовать методы `addProjectile(projectile)`, `removeProjectile(id)`, `getAllProjectiles()`
+- [x] 17.4. Реализовать метод `updateLeaderboard()` — пересчёт `leaderboard` из `players` по `kills` DESC; вызывается после каждой смерти
+- [x] 17.5. Реализовать метод `buildDelta()` — формирует `GameStateDeltaPayload` для broadcast: `{players: PlayerDelta[], projectiles: Projectile[], leaderboard: LeaderboardEntry[]}` (deps: 17.1, 17.4)
 
 #### TASK-18: MapConfig и ClassConfig
 - **Сложность:** 3/10
