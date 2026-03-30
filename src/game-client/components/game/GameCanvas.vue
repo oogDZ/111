@@ -23,10 +23,13 @@
       :height="600"
       style="position: absolute; top: 0; left: 0; z-index: 2"
     />
+    <!-- HUD: ability indicator overlaid on top of all layers -->
+    <HUD />
   </div>
 </template>
 
 <script setup lang="ts">
+import HUD from './HUD.vue';
 // GameCanvas mounts 3 rendering layers per SVC-1 § 5 (Code Map, TC-71).
 // Full rendering logic is implemented in TASK-37..TASK-40.
 </script>

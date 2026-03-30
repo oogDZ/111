@@ -10,6 +10,9 @@ import type {
   PlayerSpawnedPayload,
 } from '@shared/game';
 
+/** Cooldown duration for Q-abilities in milliseconds. */
+const ABILITY_COOLDOWN_MS = 5000;
+
 /** Local snapshot of game state (in-memory, received from game-server). */
 export const useGameStore = defineStore('game', {
   state: () => ({
@@ -27,6 +30,17 @@ export const useGameStore = defineStore('game', {
     connected: false,
     /** True when the game room is full (error from server). */
     roomFull: false,
+    /**
+     * True while the local player's Q-ability is on cooldown.
+     * Prevents duplicate emits until the cooldown expires.
+     * NOTE: this is client-side UI state only — server is authoritative.
+     */
+    abilityCooldownActive: false,
+    /**
+     * True while the Tank 1-second charge animation is in progress (TC-9).
+     * Used by HUD to show charge indicator.
+     */
+    abilityCharging: false,
   }),
 
   actions: {
@@ -91,6 +105,18 @@ export const useGameStore = defineStore('game', {
       if (delta.y !== undefined) player.y = delta.y;
       if (delta.angle !== undefined) player.angle = delta.angle;
       if (delta.hp !== undefined) player.hp = delta.hp;
+    },
+
+    /**
+     * Start the Q-ability cooldown timer.
+     * Sets abilityCooldownActive = true; clears after ABILITY_COOLDOWN_MS.
+     * Client-side only — does not affect server-side cooldown logic.
+     */
+    triggerAbilityCooldown(): void {
+      this.abilityCooldownActive = true;
+      setTimeout(() => {
+        this.abilityCooldownActive = false;
+      }, ABILITY_COOLDOWN_MS);
     },
   },
 });
