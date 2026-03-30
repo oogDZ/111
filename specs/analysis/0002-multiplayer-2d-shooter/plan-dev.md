@@ -4,7 +4,7 @@ standard: specs/.instructions/analysis/plan-dev/standard-plan-dev.md
 standard-version: v1.3
 index: specs/analysis/README.md
 parent: plan-test.md
-status: RUNNING
+status: DONE
 milestone: v0.1.0
 ---
 
@@ -63,12 +63,12 @@ milestone: v0.1.0
 - **Type:** infra
 
 Подзадачи:
-- [ ] 3.1. Создать `platform/docker/docker-compose.dev.yml` с сервисами: `postgres` (image: postgres:16), `auth`, `game-server`, `game-client`
-- [ ] 3.2. Настроить сервис `postgres`: volume `pgdata`, healthcheck, порт 5432, переменные окружения `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`
-- [ ] 3.3. Настроить сервис `auth`: build из `src/auth/Dockerfile`, depends_on postgres, переменные окружения `DATABASE_URL`, `JWT_SECRET`, `INTERNAL_SECRET`, порт 3001
-- [ ] 3.4. Настроить сервис `game-server`: build из `src/game-server/Dockerfile`, depends_on auth (healthcheck), переменные окружения `JWT_SECRET`, `INTERNAL_SECRET`, `AUTH_URL`, порт 3000
-- [ ] 3.5. Настроить сервис `game-client`: build из `src/game-client/Dockerfile` (dev mode с Vite proxy), depends_on game-server, порт 5173 (deps: 3.1)
-- [ ] 3.6. Создать Docker internal network `shooter-net` — изолировать `POST /internal/match-result` от внешнего доступа (deps: 3.1)
+- [x] 3.1. Создать `platform/docker/docker-compose.dev.yml` с сервисами: `postgres` (image: postgres:16), `auth`, `game-server`, `game-client`
+- [x] 3.2. Настроить сервис `postgres`: volume `pgdata`, healthcheck, порт 5432, переменные окружения `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`
+- [x] 3.3. Настроить сервис `auth`: build из `src/auth/Dockerfile`, depends_on postgres, переменные окружения `DATABASE_URL`, `JWT_SECRET`, `INTERNAL_SECRET`, порт 3001
+- [x] 3.4. Настроить сервис `game-server`: build из `src/game-server/Dockerfile`, depends_on auth (healthcheck), переменные окружения `JWT_SECRET`, `INTERNAL_SECRET`, `AUTH_URL`, порт 3000
+- [x] 3.5. Настроить сервис `game-client`: build из `src/game-client/Dockerfile` (dev mode с Vite proxy), depends_on game-server, порт 5173 (deps: 3.1)
+- [x] 3.6. Создать Docker internal network `shooter-net` — изолировать `POST /internal/match-result` от внешнего доступа (deps: 3.1)
 
 #### TASK-4: Конфигурация переменных окружения
 - **Сложность:** 2/10
@@ -257,7 +257,7 @@ milestone: v0.1.0
 - [x] 41.2. Реализовать таймер кулдауна на клиенте: при отправке ability — установить `cooldownRemaining = COOLDOWN_MS`; уменьшать на `dt` в rAF loop; кнопка Q недоступна пока `cooldownRemaining > 0` (флаг в HUD) (deps: 41.1)
 - [x] 41.3. Реализовать кнопку Fullscreen в HUD: `<button @click="toggleFullscreen">⛶</button>`; в обработчике: `document.documentElement.requestFullscreen()` при `!isFullscreen`, `document.exitFullscreen()` при `isFullscreen`; слушать `fullscreenchange` для синхронизации состояния (TC-18)
 - [x] 41.4. Реализовать индикатор зарядки Танка в HUD: при нажатии Q для класса `"tank"` — показать прогресс-бар заполняющийся за 1 секунду; по завершении — emit способности (deps: 41.2)
-- [ ] 41.5. [Флаг] Верифицировать что `cooldownRemaining` в gameStore используется только для UI-отображения и не влияет на серверную логику (CONFLICT: логика кулдаунов дублирует сервер)
+- [x] 41.5. [Флаг] Верифицировать что `cooldownRemaining` в gameStore используется только для UI-отображения и не влияет на серверную логику (CONFLICT: логика кулдаунов дублирует сервер)
 
 #### TASK-42: ClassSelectScreen.vue и DeathOverlay.vue
 - **Сложность:** 4/10
@@ -767,11 +767,11 @@ milestone: v0.1.0
 - **Type:** infra
 
 Подзадачи:
-- [ ] 48.1. Создать `tests/e2e/` директорию с `package.json`: зависимости `playwright@1.40+`, `@playwright/test`, `socket.io-client`; devDependencies: `typescript`, `ts-node`, `@types/node`
-- [ ] 48.2. Создать `tests/e2e/playwright.config.ts` — конфигурация Playwright: baseURL из `GAME_CLIENT_URL` (default `http://localhost:5173`), timeout 30s, retries 2 при CI; reporter: `html` + `list`
-- [ ] 48.3. Создать `tests/e2e/helpers/socketHelper.ts` — утилита для прямого Socket.IO подключения в тестах: `connectGuest(guestId)` → Socket.IO клиент без JWT; `connectAuthorized(jwtCookie)` → с cookie; `waitForEvent(socket, eventName, timeoutMs)` → Promise
-- [ ] 48.4. Создать `tests/e2e/helpers/authHelper.ts` — HTTP-утилиты: `registerUser(username, password)` → POST /api/v1/auth/register; `loginUser(username, password)` → POST /api/v1/auth/login с возвратом Set-Cookie; `getMe(cookie)` → GET /api/v1/auth/me
-- [ ] 48.5. Создать `platform/docker/docker-compose.test.yml` — конфигурация для системных тестов: сервисы postgres + auth + game-server + game-client (prod build); все healthcheck настроены; переменные окружения из `config/test/.env` (deps: 48.1)
+- [x] 48.1. Создать `tests/e2e/` директорию с `package.json`: зависимости `playwright@1.40+`, `@playwright/test`, `socket.io-client`; devDependencies: `typescript`, `ts-node`, `@types/node`
+- [x] 48.2. Создать `tests/e2e/playwright.config.ts` — конфигурация Playwright: baseURL из `GAME_CLIENT_URL` (default `http://localhost:5173`), timeout 30s, retries 2 при CI; reporter: `html` + `list`
+- [x] 48.3. Создать `tests/e2e/helpers/socketHelper.ts` — утилита для прямого Socket.IO подключения в тестах: `connectGuest(guestId)` → Socket.IO клиент без JWT; `connectAuthorized(jwtCookie)` → с cookie; `waitForEvent(socket, eventName, timeoutMs)` → Promise
+- [x] 48.4. Создать `tests/e2e/helpers/authHelper.ts` — HTTP-утилиты: `registerUser(username, password)` → POST /api/v1/auth/register; `loginUser(username, password)` → POST /api/v1/auth/login с возвратом Set-Cookie; `getMe(cookie)` → GET /api/v1/auth/me
+- [x] 48.5. Создать `platform/docker/docker-compose.test.yml` — конфигурация для системных тестов: сервисы postgres + auth + game-server + game-client (prod build); все healthcheck настроены; переменные окружения из `config/test/.env` (deps: 48.1)
 
 ### Задачи
 

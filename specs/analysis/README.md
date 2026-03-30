@@ -50,7 +50,7 @@ index: specs/README.md
 <!-- BEGIN:analysis-status -->
 | NNNN | Тема | Disc | Design | P.Test | P.Dev | Review | Branch | Milestone |
 |------|------|------|--------|--------|-------|--------|--------|-----------|
-| 0002 | multiplayer-2d-shooter | R | R | R | R | OP | 0002-multiplayer-2d-shooter | v0.1.0 |
+| 0002 | multiplayer-2d-shooter | DN | DN | DN | DN | RS | 0002-multiplayer-2d-shooter | v0.1.0 |
 <!-- END:analysis-status -->
 
 *Обновляется через `/analysis-status --update`*
