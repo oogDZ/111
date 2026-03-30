@@ -80,9 +80,9 @@ milestone: v0.1.0
 - **Type:** infra
 
 Подзадачи:
-- [ ] 4.1. Создать `config/dev/.env.example` со всеми переменными окружения: `DATABASE_URL`, `JWT_SECRET`, `INTERNAL_SECRET`, `AUTH_URL`, `PORT` для каждого сервиса
-- [ ] 4.2. Создать `config/dev/.env` (не коммитится) с реальными значениями для разработки — добавить в `.gitignore`
-- [ ] 4.3. Убедиться, что каждый сервис читает переменные из `process.env` (не из хардкода): проверить `src/auth/`, `src/game-server/` (deps: 4.1)
+- [x] 4.1. Создать `config/dev/.env.example` со всеми переменными окружения: `DATABASE_URL`, `JWT_SECRET`, `INTERNAL_SECRET`, `AUTH_URL`, `PORT` для каждого сервиса
+- [x] 4.2. Создать `config/dev/.env` (не коммитится) с реальными значениями для разработки — добавить в `.gitignore`
+- [x] 4.3. Убедиться, что каждый сервис читает переменные из `process.env` (не из хардкода): проверить `src/auth/`, `src/game-server/` (deps: 4.1)
 
 #### TASK-5: Dockerfile для каждого сервиса
 - **Сложность:** 4/10
