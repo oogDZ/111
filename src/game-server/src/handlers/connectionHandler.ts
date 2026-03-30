@@ -15,6 +15,7 @@ import { getSpawnPoint, WALLS } from "../game/MapConfig";
 import { CLASS_CONFIG } from "../game/ClassConfig";
 import { extractUserFromHandshake } from "../middleware/jwtVerify";
 import { reportMatchResult } from "../services/authService";
+import { inputHandler } from "./inputHandler";
 import type { PlayerJoinPayload } from "@shared/game";
 import type { PlayerState } from "../game/GameState";
 
@@ -132,7 +133,13 @@ export function connectionHandler(
   });
 
   // -------------------------------------------------------------------------
-  // 6. Обработать отключение (disconnect)
+  // 6. Зарегистрировать обработчики ввода (TASK-23)
+  // -------------------------------------------------------------------------
+
+  inputHandler(socket, gameState, io);
+
+  // -------------------------------------------------------------------------
+  // 7. Обработать отключение (disconnect)
   // -------------------------------------------------------------------------
 
   socket.on("disconnect", () => {

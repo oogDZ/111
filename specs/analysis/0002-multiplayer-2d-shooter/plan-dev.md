@@ -299,11 +299,11 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 44.1. Создать `src/game-client/tests/unit/authStore.test.ts` — тест TC-1: `authStore.initGuestSession()` генерирует UUID и сохраняет в sessionStorage; `loadFromSession()` возвращает тот же guestId; второй вызов `initGuestSession()` не перезаписывает существующий (deps: TASK-34)
-- [ ] 44.2. Создать `src/game-client/tests/unit/fogOfWar.test.ts` — тест TC-11 с fixture `fog_map_with_walls`: `computeFogPolygon` возвращает полигон, где точки за стеной не включены; граничные вершины стен включены; открытая область полностью видима (deps: TASK-36)
-- [ ] 44.3. Создать `src/game-client/tests/unit/gameInput.test.ts` — тест TC-5: throttle WASD: два keydown за 30ms → один `playerMove` emit; тест TC-6: mousedown ЛКМ → `playerShoot({type: "normal"})` эмитируется; тест TC-7: mousedown ПКМ (Снайпер) → zoom ×1.6 (deps: TASK-35)
-- [ ] 44.4. Тесты TC-8, TC-9, TC-10 в `gameInput.test.ts`: Q при готовом кулдауне (Снайпер) → emit `playerAbility({class: "sniper"})`; Q (Танк) → показывает индикатор 1с, затем emit; Q (Штурмовик) → emit мгновенно; Q при активном кулдауне → emit не вызывается (deps: 44.3)
-- [ ] 44.5. Создать `src/game-client/tests/unit/gameStore.test.ts` — тест TC-16: `applyDelta` с `leaderboard_state` → store.leaderboard отсортирован по kills DESC; тест TC-17: camera clamp при playerPos={x:1200,y:900} → cameraX=800, cameraY=600; тест TC-18: `toggleFullscreen` вызывает `document.documentElement.requestFullscreen` (мок) (deps: TASK-34, TASK-37, TASK-41)
+- [x] 44.1. Создать `src/game-client/tests/unit/authStore.test.ts` — тест TC-1: `authStore.initGuestSession()` генерирует UUID и сохраняет в sessionStorage; `loadFromSession()` возвращает тот же guestId; второй вызов `initGuestSession()` не перезаписывает существующий (deps: TASK-34)
+- [x] 44.2. Создать `src/game-client/tests/unit/fogOfWar.test.ts` — тест TC-11 с fixture `fog_map_with_walls`: `computeFogPolygon` возвращает полигон, где точки за стеной не включены; граничные вершины стен включены; открытая область полностью видима (deps: TASK-36)
+- [x] 44.3. Создать `src/game-client/tests/unit/gameInput.test.ts` — тест TC-5: throttle WASD: два keydown за 30ms → один `playerMove` emit; тест TC-6: mousedown ЛКМ → `playerShoot({type: "normal"})` эмитируется; тест TC-7: mousedown ПКМ (Снайпер) → zoom ×1.6 (deps: TASK-35)
+- [x] 44.4. Тесты TC-8, TC-9, TC-10 в `gameInput.test.ts`: Q при готовом кулдауне (Снайпер) → emit `playerAbility({class: "sniper"})`; Q (Танк) → показывает индикатор 1с, затем emit; Q (Штурмовик) → emit мгновенно; Q при активном кулдауне → emit не вызывается (deps: 44.3)
+- [x] 44.5. Создать `src/game-client/tests/unit/gameStore.test.ts` — тест TC-16: `applyDelta` с `leaderboard_state` → store.leaderboard отсортирован по kills DESC; тест TC-17: camera clamp при playerPos={x:1200,y:900} → cameraX=800, cameraY=600; тест TC-18: `toggleFullscreen` вызывает `document.documentElement.requestFullscreen` (мок) (deps: TASK-34, TASK-37, TASK-41)
 
 #### TASK-45: Unit-тесты (gameStateDelta, playerHit, playerDied, playerLeft)
 - **Сложность:** 4/10
