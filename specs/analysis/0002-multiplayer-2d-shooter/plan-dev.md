@@ -281,11 +281,11 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 43.1. Создать `src/game-client/services/authApi.ts` — обёртки над нативным `fetch`: `login(username, password)` → `POST /api/v1/auth/login`; `register(username, password)` → `POST /api/v1/auth/register`; `logout()` → `POST /api/v1/auth/logout`; `getMe()` → `GET /api/v1/auth/me`; обрабатывать ответы 200/201/400/401/409/422 через `response.json()`
-- [ ] 43.2. Создать `src/game-client/components/ui/AuthScreen.vue` — экран с тремя вкладками/режимами: «Войти», «Зарегистрироваться», «Играть как гость»; формы с полями username/password (deps: 43.1)
-- [ ] 43.3. Реализовать «Играть как гость»: вызвать `authStore.initGuestSession()` → подключиться через useSocket с guestId; при успешном подключении и получении `gameState` — перейти к ClassSelectScreen (TC-2, TC-3)
-- [ ] 43.4. Реализовать «Войти»: вызвать `authApi.login(username, password)` → при 200 — `authApi.getMe()` → сохранить профиль в authStore; подключиться через useSocket с JWT cookie (автоматически через браузер); отображать ошибки 401/422 в форме (deps: 43.1, 43.3)
-- [ ] 43.5. Реализовать «Зарегистрироваться»: `authApi.register(username, password)` → при 201 — автоматически вызвать login; отображать ошибки 409 (занят username) и 422 (валидация) (deps: 43.4)
+- [x] 43.1. Создать `src/game-client/services/authApi.ts` — обёртки над нативным `fetch`: `login(username, password)` → `POST /api/v1/auth/login`; `register(username, password)` → `POST /api/v1/auth/register`; `logout()` → `POST /api/v1/auth/logout`; `getMe()` → `GET /api/v1/auth/me`; обрабатывать ответы 200/201/400/401/409/422 через `response.json()`
+- [x] 43.2. Создать `src/game-client/components/ui/AuthScreen.vue` — экран с тремя вкладками/режимами: «Войти», «Зарегистрироваться», «Играть как гость»; формы с полями username/password (deps: 43.1)
+- [x] 43.3. Реализовать «Играть как гость»: вызвать `authStore.initGuestSession()` → подключиться через useSocket с guestId; при успешном подключении и получении `gameState` — перейти к ClassSelectScreen (TC-2, TC-3)
+- [x] 43.4. Реализовать «Войти»: вызвать `authApi.login(username, password)` → при 200 — `authApi.getMe()` → сохранить профиль в authStore; подключиться через useSocket с JWT cookie (автоматически через браузер); отображать ошибки 401/422 в форме (deps: 43.1, 43.3)
+- [x] 43.5. Реализовать «Зарегистрироваться»: `authApi.register(username, password)` → при 201 — автоматически вызвать login; отображать ошибки 409 (занят username) и 422 (валидация) (deps: 43.4)
 
 #### TASK-44: Unit-тесты (guestId, stores, fog of war, ввод, fullscreen, leaderboard, viewport)
 - **Сложность:** 6/10
