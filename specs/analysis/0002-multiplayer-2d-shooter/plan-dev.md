@@ -193,10 +193,10 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 37.1. Создать `src/game-client/composables/useRenderer.ts` — `requestAnimationFrame` loop с целью 60 fps; вычислять `dt` между кадрами; интерполировать позиции игроков между серверными тиками (50ms) для плавного движения: `interpolatedPos = prevPos + (targetPos - prevPos) * (timeSinceLastTick / TICK_MS)` (TC-12)
-- [ ] 37.2. Реализовать логику камеры: viewport 800×600 центрируется на позиции локального игрока; `cameraX = clamp(playerX - 400, 0, 2400 - 800)`, `cameraY = clamp(playerY - 300, 0, 1800 - 600)`; применять transform offset ко всем слоям (TC-17)
-- [ ] 37.3. Создать `src/game-client/components/game/GameCanvas.vue` — монтировать 3 слоя: `<canvas id="behind" style="z-index:0">` (CanvasBehind), `<svg id="objects" style="z-index:1">` (SvgLayer), `<canvas id="front" style="z-index:2">` (CanvasFront); каждый слой `width=800, height=600`; поверх — FogOfWar overlay и HUD (TC-71)
-- [ ] 37.4. Реализовать изменение размеров при fullscreen: слушать событие `fullscreenchange`; пересчитывать размеры canvas/svg при входе и выходе из fullscreen (deps: 37.3)
+- [x] 37.1. Создать `src/game-client/composables/useRenderer.ts` — `requestAnimationFrame` loop с целью 60 fps; вычислять `dt` между кадрами; интерполировать позиции игроков между серверными тиками (50ms) для плавного движения: `interpolatedPos = prevPos + (targetPos - prevPos) * (timeSinceLastTick / TICK_MS)` (TC-12)
+- [x] 37.2. Реализовать логику камеры: viewport 800×600 центрируется на позиции локального игрока; `cameraX = clamp(playerX - 400, 0, 2400 - 800)`, `cameraY = clamp(playerY - 300, 0, 1800 - 600)`; применять transform offset ко всем слоям (TC-17)
+- [x] 37.3. Создать `src/game-client/components/game/GameCanvas.vue` — монтировать 3 слоя: `<canvas id="behind" style="z-index:0">` (CanvasBehind), `<svg id="objects" style="z-index:1">` (SvgLayer), `<canvas id="front" style="z-index:2">` (CanvasFront); каждый слой `width=800, height=600`; поверх — FogOfWar overlay и HUD (TC-71)
+- [x] 37.4. Реализовать изменение размеров при fullscreen: слушать событие `fullscreenchange`; пересчитывать размеры canvas/svg при входе и выходе из fullscreen (deps: 37.3)
 
 #### TASK-38: SvgLayer.vue (игровые объекты: игроки, стены, снаряды, HP-бары)
 - **Сложность:** 5/10
@@ -253,10 +253,11 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 41.1. Создать `src/game-client/components/game/HUD.vue` — фиксированный overlay поверх игрового поля; отображать индикатор кулдауна способности: `<div>` с убывающей шириной/цветом или круговой progress; значение кулдауна из gameStore.localPlayer.abilityCooldown (TC-4, TC-8, TC-9, TC-10)
-- [ ] 41.2. Реализовать таймер кулдауна на клиенте: при отправке ability — установить `cooldownRemaining = COOLDOWN_MS`; уменьшать на `dt` в rAF loop; кнопка Q недоступна пока `cooldownRemaining > 0` (флаг в HUD) (deps: 41.1)
-- [ ] 41.3. Реализовать кнопку Fullscreen в HUD: `<button @click="toggleFullscreen">⛶</button>`; в обработчике: `document.documentElement.requestFullscreen()` при `!isFullscreen`, `document.exitFullscreen()` при `isFullscreen`; слушать `fullscreenchange` для синхронизации состояния (TC-18)
-- [ ] 41.4. Реализовать индикатор зарядки Танка в HUD: при нажатии Q для класса `"tank"` — показать прогресс-бар заполняющийся за 1 секунду; по завершении — emit способности (deps: 41.2)
+- [x] 41.1. Создать `src/game-client/components/game/HUD.vue` — фиксированный overlay поверх игрового поля; отображать индикатор кулдауна способности: `<div>` с убывающей шириной/цветом или круговой progress; значение кулдауна из gameStore.localPlayer.abilityCooldown (TC-4, TC-8, TC-9, TC-10)
+- [x] 41.2. Реализовать таймер кулдауна на клиенте: при отправке ability — установить `cooldownRemaining = COOLDOWN_MS`; уменьшать на `dt` в rAF loop; кнопка Q недоступна пока `cooldownRemaining > 0` (флаг в HUD) (deps: 41.1)
+- [x] 41.3. Реализовать кнопку Fullscreen в HUD: `<button @click="toggleFullscreen">⛶</button>`; в обработчике: `document.documentElement.requestFullscreen()` при `!isFullscreen`, `document.exitFullscreen()` при `isFullscreen`; слушать `fullscreenchange` для синхронизации состояния (TC-18)
+- [x] 41.4. Реализовать индикатор зарядки Танка в HUD: при нажатии Q для класса `"tank"` — показать прогресс-бар заполняющийся за 1 секунду; по завершении — emit способности (deps: 41.2)
+- [ ] 41.5. [Флаг] Верифицировать что `cooldownRemaining` в gameStore используется только для UI-отображения и не влияет на серверную логику (CONFLICT: логика кулдаунов дублирует сервер)
 
 #### TASK-42: ClassSelectScreen.vue и DeathOverlay.vue
 - **Сложность:** 4/10

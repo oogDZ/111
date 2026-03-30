@@ -112,11 +112,23 @@ describe('TC-11: useFogOfWar.computeFogPolygon', () => {
   it('B) corner vertices of wall-1 boundaries are included in the polygon', () => {
     // The ray-casting algorithm fires rays at each corner ±ε, so the
     // hit-point on the boundary corner should appear in the polygon.
-    // We check the corners that are NOT occluded by the wall itself.
-    // wall-1 corners: (300,200), (400,200), (400,250), (300,250)
-    // From player (400,300), corner (300,200) and (400,200) face the player.
-    const corner1: Point = { x: 300, y: 200 }; // top-left — visible
-    const corner2: Point = { x: 400, y: 200 }; // top-right — visible
+    // We check the corners that are visible from the player.
+    //
+    // wall-1: {x:300, y:200, width:100, height:50} occupies x=[300..400], y=[200..250]
+    // Player is at (400, 300). The visible sides of wall-1 from this position
+    // are the bottom face (y=250) and the left face (x=300).
+    //
+    // Visible corners:
+    //   (300, 250) - bottom-left: the ray toward this corner is not blocked.
+    //   (400, 250) - bottom-right: directly above the player on the right edge.
+    //
+    // NOT visible (occluded by the wall body itself):
+    //   (300, 200) - top-left: ray from (400,300) toward (300,200) passes
+    //               through the wall bottom (hits at ~350,250) before reaching
+    //               the top-left corner.
+    //   (400, 200) - top-right: behind the wall right edge.
+    const corner1: Point = { x: 300, y: 250 }; // bottom-left — visible
+    const corner2: Point = { x: 400, y: 250 }; // bottom-right — visible
 
     // The polygon vertex should be very close to the wall corner
     // (the ray hits the wall boundary at that corner angle).
