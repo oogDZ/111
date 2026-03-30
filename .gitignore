@@ -71,3 +71,4 @@ prisma/migrations/*.lock
 
 # Coverage (Node.js)
 coverage/
+src/auth/tests/*.js
