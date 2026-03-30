@@ -13,6 +13,13 @@ import type {
 /** Cooldown duration for Q-abilities in milliseconds. */
 const ABILITY_COOLDOWN_MS = 5000;
 
+/** Cooldown durations per class in milliseconds (TC-8: 5s, TC-9: 5s, TC-10: 3s). */
+export const ABILITY_COOLDOWN_BY_CLASS: Record<'sniper' | 'tank' | 'assault', number> = {
+  sniper: 5000,
+  tank: 5000,
+  assault: 3000,
+};
+
 /** Local snapshot of game state (in-memory, received from game-server). */
 export const useGameStore = defineStore('game', {
   state: () => ({
@@ -41,6 +48,13 @@ export const useGameStore = defineStore('game', {
      * Used by HUD to show charge indicator.
      */
     abilityCharging: false,
+    /**
+     * Remaining cooldown in milliseconds (client-side UI countdown only).
+     * Updated by HUD/rAF loop via `decrementCooldown(dt)`.
+     * 0 = ready. > 0 = on cooldown.
+     * NOTE: server is authoritative; this is only for visual feedback.
+     */
+    cooldownRemaining: 0,
   }),
 
   actions: {
@@ -116,7 +130,39 @@ export const useGameStore = defineStore('game', {
       this.abilityCooldownActive = true;
       setTimeout(() => {
         this.abilityCooldownActive = false;
+        this.cooldownRemaining = 0;
       }, ABILITY_COOLDOWN_MS);
+    },
+
+    /**
+     * Start the Q-ability cooldown with class-specific duration.
+     * Sets abilityCooldownActive = true; sets cooldownRemaining to the
+     * class duration; decremented each frame via decrementCooldown.
+     * Client-side only — does not affect server-side cooldown logic.
+     *
+     * @param playerClass - The player class determining cooldown duration.
+     */
+    triggerAbilityCooldownForClass(playerClass: 'sniper' | 'tank' | 'assault'): void {
+      const duration = ABILITY_COOLDOWN_BY_CLASS[playerClass];
+      this.abilityCooldownActive = true;
+      this.cooldownRemaining = duration;
+      setTimeout(() => {
+        this.abilityCooldownActive = false;
+        this.cooldownRemaining = 0;
+      }, duration);
+    },
+
+    /**
+     * Decrement the cooldown counter by `dt` milliseconds.
+     * Called from the rAF loop in HUD.vue to keep the countdown smooth.
+     * Clamps to 0 — never goes negative.
+     *
+     * @param dt - Elapsed milliseconds since the last frame.
+     */
+    decrementCooldown(dt: number): void {
+      if (this.cooldownRemaining > 0) {
+        this.cooldownRemaining = Math.max(0, this.cooldownRemaining - dt);
+      }
     },
   },
 });
