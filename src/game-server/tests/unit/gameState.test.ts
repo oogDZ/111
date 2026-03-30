@@ -21,6 +21,7 @@ function makePlayer(id: string, name: string, kills = 0, deaths = 0): PlayerStat
     angle: 0,
     hp: 100,
     maxHp: 100,
+    speed: 4,
     kills,
     deaths,
     alive: true,

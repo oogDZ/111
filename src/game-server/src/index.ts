@@ -1,7 +1,9 @@
 import http from "node:http";
 import express, { type Request, type Response } from "express";
 import { Server as SocketIOServer } from "socket.io";
+import { GameState } from "./game/GameState";
 import { TickLoop } from "./game/TickLoop";
+import { connectionHandler } from "./handlers/connectionHandler";
 
 const PORT = Number(process.env["PORT"] ?? 3000);
 
@@ -29,20 +31,25 @@ const io = new SocketIOServer(httpServer, {
 });
 
 // ---------------------------------------------------------------------------
-// Socket.IO connection (full implementation: TASK-22)
+// In-memory game state (single global match)
+// ---------------------------------------------------------------------------
+
+const gameState = new GameState();
+
+// ---------------------------------------------------------------------------
+// Socket.IO connection
 // ---------------------------------------------------------------------------
 
 io.on("connection", (socket) => {
-  // TODO TASK-22: connectionHandler(socket, gameState)
-  socket.disconnect();
+  connectionHandler(socket, gameState, io);
 });
 
 // ---------------------------------------------------------------------------
-// Tick loop
+// Tick loop — integrated with GameState + Socket.IO (TASK-20)
 // ---------------------------------------------------------------------------
 
 const tickLoop = new TickLoop();
-tickLoop.start();
+tickLoop.start(gameState, io);
 
 // ---------------------------------------------------------------------------
 // Start

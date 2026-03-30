@@ -422,10 +422,10 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 20.1. Создать `src/game-server/game/TickLoop.ts` — класс `TickLoop` с методом `start(gameState, io)`: запустить `setInterval(tick, 50)` (20 tps = 50ms интервал)
-- [ ] 20.2. Реализовать функцию `tick()`: (1) вызвать `PhysicsEngine.processTick(gameState, WALLS)`, (2) обработать HitResults — обновить HP, зафиксировать смерти, обновить leaderboard, (3) обновить таймеры кулдаунов способностей, (4) вызвать `io.emit('gameStateDelta', gameState.buildDelta())`
-- [ ] 20.3. Реализовать обработку смертей в `tick()`: при `hp <= 0` — фиксировать смерть жертвы, начислить kill убийце (`kills++`), вызвать `gameState.updateLeaderboard()`, emit `playerDied({victimId, killerId})` broadcast
-- [ ] 20.4. Реализовать метод `stop()` для остановки `setInterval` — используется при тестировании и graceful shutdown (deps: 20.1)
+- [x] 20.1. Создать `src/game-server/game/TickLoop.ts` — класс `TickLoop` с методом `start(gameState, io)`: запустить `setInterval(tick, 50)` (20 tps = 50ms интервал)
+- [x] 20.2. Реализовать функцию `tick()`: (1) вызвать `PhysicsEngine.processTick(gameState, WALLS)`, (2) обработать HitResults — обновить HP, зафиксировать смерти, обновить leaderboard, (3) обновить таймеры кулдаунов способностей, (4) вызвать `io.emit('gameStateDelta', gameState.buildDelta())`
+- [x] 20.3. Реализовать обработку смертей в `tick()`: при `hp <= 0` — фиксировать смерть жертвы, начислить kill убийце (`kills++`), вызвать `gameState.updateLeaderboard()`, emit `playerDied({victimId, killerId})` broadcast
+- [x] 20.4. Реализовать метод `stop()` для остановки `setInterval` — используется при тестировании и graceful shutdown (deps: 20.1)
 
 #### TASK-21: jwtVerify middleware — верификация JWT из Socket.IO handshake
 - **Сложность:** 3/10

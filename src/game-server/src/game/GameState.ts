@@ -22,6 +22,8 @@ export const MAX_PLAYERS = 20;
 export interface PlayerState extends Player {
   userId?: string;
   guestId?: string;
+  /** Movement speed in pixels per tick (from ClassConfig) */
+  speed: number;
   kills: number;
   deaths: number;
   alive: boolean;
