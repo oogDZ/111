@@ -208,10 +208,10 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 38.1. Создать `src/game-client/components/game/SvgLayer.vue` — SVG с `viewBox="0 0 800 600"`; применять camera transform через `<g :transform="cameraTransform">`; рендерить: `<rect>` для стен (из gameStore.walls), `<circle r="16">` для каждого игрока (из интерполированных позиций), `<circle r="4">` для снарядов
-- [ ] 38.2. Реализовать HP-бар для каждого игрока: `<rect>` шириной `(hp/maxHp) * 30` зелёного цвета над кружком игрока; обновляться при каждом `gameStateDelta` (TC-12)
-- [ ] 38.3. Реализовать удаление SVG-элемента игрока при получении `playerLeft({playerId})` — убрать из reactive массива `players` в gameStore; Vue автоматически удалит DOM-элемент (TC-15)
-- [ ] 38.4. Реализовать сортировку leaderboard на Canvas front: передать `leaderboard` из gameStore в CanvasFront через props для отрисовки таблицы лидеров (TC-16); SVG-слой не рисует leaderboard напрямую
+- [x] 38.1. Создать `src/game-client/components/game/SvgLayer.vue` — SVG с `viewBox="0 0 800 600"`; применять camera transform через `<g :transform="cameraTransform">`; рендерить: `<rect>` для стен (из gameStore.walls), `<circle r="16">` для каждого игрока (из интерполированных позиций), `<circle r="4">` для снарядов
+- [x] 38.2. Реализовать HP-бар для каждого игрока: `<rect>` шириной `(hp/maxHp) * 30` зелёного цвета над кружком игрока; обновляться при каждом `gameStateDelta` (TC-12)
+- [x] 38.3. Реализовать удаление SVG-элемента игрока при получении `playerLeft({playerId})` — убрать из reactive массива `players` в gameStore; Vue автоматически удалит DOM-элемент (TC-15)
+- [x] 38.4. Реализовать сортировку leaderboard на Canvas front: передать `leaderboard` из gameStore в CanvasFront через props для отрисовки таблицы лидеров (TC-16); SVG-слой не рисует leaderboard напрямую
 
 #### TASK-39: CanvasBehind.vue (трейлы) + CanvasFront.vue (частицы, эффекты, leaderboard)
 - **Сложность:** 6/10
