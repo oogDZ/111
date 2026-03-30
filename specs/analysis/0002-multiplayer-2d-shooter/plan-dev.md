@@ -405,11 +405,11 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 19.1. Создать `src/game-server/game/PhysicsEngine.ts` — функция `moveProjectiles(projectiles, dt)`: обновить `x += Math.cos(angle) * speed * dt`, `y += Math.sin(angle) * speed * dt` для каждого снаряда; удалить вышедшие за границы карты (2400×1800)
-- [ ] 19.2. Реализовать `checkProjectileWallCollision(projectile, wall)` — AABB-пересечение: проверить, что позиция снаряда попадает в `[wall.x, wall.x+wall.width] × [wall.y, wall.y+wall.height]`; вернуть `boolean`
-- [ ] 19.3. Реализовать `checkProjectilePlayerCollision(projectile, player)` — circle-пересечение: `dist(projectile, player) <= PLAYER_RADIUS (16px)`; исключить owner (`projectile.ownerId === player.id`); вернуть `boolean`
-- [ ] 19.4. Реализовать `processTick(gameState, walls)` — для каждого снаряда: вызвать `moveProjectiles`, затем проверить коллизии с стенами (удалить) и с игроками (применить урон через `gameState`); вернуть список `HitResult[]` (deps: 19.1, 19.2, 19.3)
-- [ ] 19.5. Реализовать `checkDashCollision(fromPos, toPos, walls)` — проверить, не проходит ли dash Штурмовика сквозь стену (отрезок vs AABB); скорректировать `toPos` при коллизии (deps: 19.2)
+- [x] 19.1. Создать `src/game-server/game/PhysicsEngine.ts` — функция `moveProjectiles(projectiles, dt)`: обновить `x += Math.cos(angle) * speed * dt`, `y += Math.sin(angle) * speed * dt` для каждого снаряда; удалить вышедшие за границы карты (2400×1800)
+- [x] 19.2. Реализовать `checkProjectileWallCollision(projectile, wall)` — AABB-пересечение: проверить, что позиция снаряда попадает в `[wall.x, wall.x+wall.width] × [wall.y, wall.y+wall.height]`; вернуть `boolean`
+- [x] 19.3. Реализовать `checkProjectilePlayerCollision(projectile, player)` — circle-пересечение: `dist(projectile, player) <= PLAYER_RADIUS (16px)`; исключить owner (`projectile.ownerId === player.id`); вернуть `boolean`
+- [x] 19.4. Реализовать `processTick(gameState, walls)` — для каждого снаряда: вызвать `moveProjectiles`, затем проверить коллизии с стенами (удалить) и с игроками (применить урон через `gameState`); вернуть список `HitResult[]` (deps: 19.1, 19.2, 19.3)
+- [x] 19.5. Реализовать `checkDashCollision(fromPos, toPos, walls)` — проверить, не проходит ли dash Штурмовика сквозь стену (отрезок vs AABB); скорректировать `toPos` при коллизии (deps: 19.2)
 
 #### TASK-20: TickLoop — фиксированный игровой цикл 20 tps
 - **Сложность:** 4/10
