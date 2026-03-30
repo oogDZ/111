@@ -239,9 +239,9 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 40.1. Создать `src/game-client/components/game/FogOfWar.vue` — SVG overlay поверх GameCanvas; использовать `<clipPath id="fogClip">` с `<polygon :points="fogPolygon">` для обрезки видимой области; за пределами полигона — полупрозрачный тёмный `<rect>` (rgba(0,0,0,0.7))
-- [ ] 40.2. Вызывать `useFogOfWar().computeFogPolygon(localPlayerPos, walls, mapSize)` каждый rAF тик при изменении позиции игрока; передавать результат в `<polygon :points>` как строку `"x1,y1 x2,y2 ..."`
-- [ ] 40.3. Применять camera transform к fog overlay синхронно с SvgLayer и CanvasBehind/Front (deps: 40.1, 40.2)
+- [x] 40.1. Создать `src/game-client/components/game/FogOfWar.vue` — SVG overlay поверх GameCanvas; использовать `<clipPath id="fogClip">` с `<polygon :points="fogPolygon">` для обрезки видимой области; за пределами полигона — полупрозрачный тёмный `<rect>` (rgba(0,0,0,0.7))
+- [x] 40.2. Вызывать `useFogOfWar().computeFogPolygon(localPlayerPos, walls, mapSize)` каждый rAF тик при изменении позиции игрока; передавать результат в `<polygon :points>` как строку `"x1,y1 x2,y2 ..."`
+- [x] 40.3. Применять camera transform к fog overlay синхронно с SvgLayer и CanvasBehind/Front (deps: 40.1, 40.2)
 
 #### TASK-41: HUD.vue (кулдауны способностей, fullscreen)
 - **Сложность:** 4/10
@@ -559,10 +559,10 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 29.1. Создать `src/game-server/tests/integration/connection.test.ts` — поднять реальный Socket.IO сервер в памяти (без docker); подключить тестовый Socket.IO клиент с fixture `new_connection`
-- [ ] 29.2. Тест TC-19: клиент подключается — принимает событие `gameState` с `{players: [], walls: [...]}` в течение 100ms; broadcast `playerSpawned` получают остальные клиенты (добавить второй клиент)
-- [ ] 29.3. Тест TC-22: запустить TickLoop на 1 секунду (реальный таймер) — зафиксировать количество событий `gameStateDelta` = 20 ± 1; время между событиями не превышает 55ms
-- [ ] 29.4. Тест TC-33: клиент отключается (`socket.disconnect()`) — второй клиент получает `playerLeft({playerId})`; `gameState.getAllPlayers()` не содержит отключившегося игрока (deps: 29.2)
+- [x] 29.1. Создать `src/game-server/tests/integration/connection.test.ts` — поднять реальный Socket.IO сервер в памяти (без docker); подключить тестовый Socket.IO клиент с fixture `new_connection`
+- [x] 29.2. Тест TC-19: клиент подключается — принимает событие `gameState` с `{players: [], walls: [...]}` в течение 100ms; broadcast `playerSpawned` получают остальные клиенты (добавить второй клиент)
+- [x] 29.3. Тест TC-22: запустить TickLoop на 1 секунду (реальный таймер) — зафиксировать количество событий `gameStateDelta` = 20 ± 1; время между событиями не превышает 55ms
+- [x] 29.4. Тест TC-33: клиент отключается (`socket.disconnect()`) — второй клиент получает `playerLeft({playerId})`; `gameState.getAllPlayers()` не содержит отключившегося игрока (deps: 29.2)
 
 #### TASK-30: Integration-тест полного игрового цикла (стрельба, смерть, респаун)
 - **Сложность:** 6/10
