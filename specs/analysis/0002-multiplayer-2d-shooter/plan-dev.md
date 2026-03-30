@@ -391,9 +391,9 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 18.1. Создать `src/game-server/game/MapConfig.ts` — экспортировать константу `WALLS: Wall[]` (10 прямоугольных стен на карте 2400×1800) и `SPAWN_POINTS: {x: number, y: number}[]` (минимум 4 точки)
-- [ ] 18.2. Создать `src/game-server/game/ClassConfig.ts` — экспортировать `CLASS_CONFIG` с параметрами для каждого класса: `sniper: {hp: 100, speed: 4, damage: 10, abilityDamage: 20, abilityCooldown: 5000, projectileSpeed: 56}`, `tank: {hp: 200, speed: 3, damage: 10, laserMultiplier: 3, abilityCooldown: 5000, chargeTime: 1000, projectileSpeed: 16}`, `assault: {hp: 100, speed: 4.8, damage: 10, dashDistance: 150, abilityCooldown: 3000, projectileSpeed: 16}`
-- [ ] 18.3. Реализовать функцию `getSpawnPoint(players: PlayerState[])` — вернуть наиболее удалённую точку спавна от ближайшего игрока (deps: 18.1)
+- [x] 18.1. Создать `src/game-server/game/MapConfig.ts` — экспортировать константу `WALLS: Wall[]` (10 прямоугольных стен на карте 2400×1800) и `SPAWN_POINTS: {x: number, y: number}[]` (минимум 4 точки)
+- [x] 18.2. Создать `src/game-server/game/ClassConfig.ts` — экспортировать `CLASS_CONFIG` с параметрами для каждого класса: `sniper: {hp: 100, speed: 4, damage: 10, abilityDamage: 20, abilityCooldown: 5000, projectileSpeed: 56}`, `tank: {hp: 200, speed: 3, damage: 10, laserMultiplier: 3, abilityCooldown: 5000, chargeTime: 1000, projectileSpeed: 16}`, `assault: {hp: 100, speed: 4.8, damage: 10, dashDistance: 150, abilityCooldown: 3000, projectileSpeed: 16}`
+- [x] 18.3. Реализовать функцию `getSpawnPoint(players: PlayerState[])` — вернуть наиболее удалённую точку спавна от ближайшего игрока (deps: 18.1)
 
 #### TASK-19: PhysicsEngine — коллизии и перемещение снарядов
 - **Сложность:** 6/10
