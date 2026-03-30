@@ -223,11 +223,11 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 39.1. Создать `src/game-client/components/game/CanvasBehind.vue` — получить 2D context canvas#behind; в rAF loop: очищать canvas с `globalAlpha=0.85` (fade-out трейлов); рисовать трейлы снарядов: для каждого снаряда хранить `trail: Point[]` (последние 8 позиций) и рисовать линию с убывающим alpha
-- [ ] 39.2. Создать `src/game-client/components/game/CanvasFront.vue` — получить 2D context canvas#front; в rAF loop: очищать canvas; рисовать таблицу лидеров (leaderboard) в правом верхнем углу — `ctx.fillText` для каждой записи (TC-16)
-- [ ] 39.3. Реализовать в CanvasFront частицы при попадании (TC-13): при получении `playerHit` — создать 8-12 частиц (`x, y, vx, vy, life`) в точке попадания; в каждом кадре обновлять позицию частиц и уменьшать `life`; рисовать `fillRect(2×2)` с убывающим alpha
-- [ ] 39.4. Реализовать screen shake при получении `playerHit` для локального игрока (TC-13): смещать transform GameCanvas.vue на `(random(-5,5), random(-5,5))` в течение 300ms, затем вернуть в 0 (deps: 39.3)
-- [ ] 39.5. Реализовать шрапнель и лазер-эффект в CanvasFront: при `playerHit.type === "laser"` — нарисовать луч `ctx.strokeStyle="#ff0"` от Танка до цели; при `playerHit.type === "normal"` — только частицы (deps: 39.3)
+- [x] 39.1. Создать `src/game-client/components/game/CanvasBehind.vue` — получить 2D context canvas#behind; в rAF loop: очищать canvas с `globalAlpha=0.85` (fade-out трейлов); рисовать трейлы снарядов: для каждого снаряда хранить `trail: Point[]` (последние 8 позиций) и рисовать линию с убывающим alpha
+- [x] 39.2. Создать `src/game-client/components/game/CanvasFront.vue` — получить 2D context canvas#front; в rAF loop: очищать canvas; рисовать таблицу лидеров (leaderboard) в правом верхнем углу — `ctx.fillText` для каждой записи (TC-16)
+- [x] 39.3. Реализовать в CanvasFront частицы при попадании (TC-13): при получении `playerHit` — создать 8-12 частиц (`x, y, vx, vy, life`) в точке попадания; в каждом кадре обновлять позицию частиц и уменьшать `life`; рисовать `fillRect(2×2)` с убывающим alpha
+- [x] 39.4. Реализовать screen shake при получении `playerHit` для локального игрока (TC-13): смещать transform GameCanvas.vue на `(random(-5,5), random(-5,5))` в течение 300ms, затем вернуть в 0 (deps: 39.3)
+- [x] 39.5. Реализовать шрапнель и лазер-эффект в CanvasFront: при `playerHit.type === "laser"` — нарисовать луч `ctx.strokeStyle="#ff0"` от Танка до цели; при `playerHit.type === "normal"` — только частицы (deps: 39.3)
 
 #### TASK-40: FogOfWar.vue overlay
 - **Сложность:** 4/10
