@@ -515,9 +515,9 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 26.1. Создать `src/game-server/tests/unit/gameState.test.ts` — тест TC-29: при HP <= 0 `updateLeaderboard()` корректно инкрементирует `kills` убийцы и `deaths` жертвы; leaderboard отсортирован по `kills` DESC
-- [ ] 26.2. Тест TC-32: `addPlayer` при 20 существующих игроках — тест проверяет, что connectionHandler вызывает `socket.disconnect()` (mock); при 19 — добавляется корректно
-- [ ] 26.3. Тест `buildDelta()`: возвращает корректную структуру `{players: PlayerDelta[], projectiles: Projectile[], leaderboard: LeaderboardEntry[]}`; delta содержит только изменённые поля (deps: 26.1)
+- [x] 26.1. Создать `src/game-server/tests/unit/gameState.test.ts` — тест TC-29: при HP <= 0 `updateLeaderboard()` корректно инкрементирует `kills` убийцы и `deaths` жертвы; leaderboard отсортирован по `kills` DESC
+- [x] 26.2. Тест TC-32: `addPlayer` при 20 существующих игроках — тест проверяет, что connectionHandler вызывает `socket.disconnect()` (mock); при 19 — добавляется корректно
+- [x] 26.3. Тест `buildDelta()`: возвращает корректную структуру `{players: PlayerDelta[], projectiles: Projectile[], leaderboard: LeaderboardEntry[]}`; delta содержит только изменённые поля (deps: 26.1)
 
 #### TASK-27: Unit-тесты jwtVerify и ClassConfig/MapConfig
 - **Сложность:** 3/10
