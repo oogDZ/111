@@ -128,12 +128,12 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 33.1. Создать `src/game-client/package.json` с зависимостями: vue@3, pinia@2, socket.io-client@4, vite@5; devDependencies: typescript@5, @vitejs/plugin-vue, vitest, @vue/test-utils, jsdom, @types/node
-- [ ] 33.2. Создать `src/game-client/vite.config.ts` — конфигурация Vite с `@vitejs/plugin-vue`; proxy: `/api` → `http://auth:3001`, `/socket.io` → `http://game-server:3000`; test: vitest + jsdom environment
-- [ ] 33.3. Создать `src/game-client/tsconfig.json` (extends `../../tsconfig.base.json`), paths: `@shared/game` → `../../shared/game.ts`, include: `src/**/*`
-- [ ] 33.4. Создать `src/game-client/index.html` — точка входа HTML, подключение `<script type="module" src="/app/main.ts">`
-- [ ] 33.5. Создать `src/game-client/app/main.ts` — инициализация Vue, установка Pinia (`createPinia()`), Router; монтировать `App.vue` в `#app` (deps: 33.1)
-- [ ] 33.6. Создать `src/game-client/app/App.vue` — корневой компонент: роутинг между экранами (AuthScreen / ClassSelectScreen / GameCanvas) через Vue Composition API и `v-if` на состояние authStore / gameStore
+- [x] 33.1. Создать `src/game-client/package.json` с зависимостями: vue@3, pinia@2, socket.io-client@4, vite@5; devDependencies: typescript@5, @vitejs/plugin-vue, vitest, @vue/test-utils, jsdom, @types/node
+- [x] 33.2. Создать `src/game-client/vite.config.ts` — конфигурация Vite с `@vitejs/plugin-vue`; proxy: `/api` → `http://auth:3001`, `/socket.io` → `http://game-server:3000`; test: vitest + jsdom environment
+- [x] 33.3. Создать `src/game-client/tsconfig.json` (extends `../../tsconfig.base.json`), paths: `@shared/game` → `../../shared/game.ts`, include: `src/**/*`
+- [x] 33.4. Создать `src/game-client/index.html` — точка входа HTML, подключение `<script type="module" src="/app/main.ts">`
+- [x] 33.5. Создать `src/game-client/app/main.ts` — инициализация Vue, установка Pinia (`createPinia()`), Router; монтировать `App.vue` в `#app` (deps: 33.1)
+- [x] 33.6. Создать `src/game-client/app/App.vue` — корневой компонент: роутинг между экранами (AuthScreen / ClassSelectScreen / GameCanvas) через Vue Composition API и `v-if` на состояние authStore / gameStore
 
 #### TASK-34: Pinia stores и useSocket composable
 - **Сложность:** 5/10
