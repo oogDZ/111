@@ -1,5 +1,5 @@
 <template>
-  <!-- 3-layer rendering stack: Canvas behind (z:0) + SVG (z:1) + Canvas front (z:2) -->
+  <!-- 3-layer rendering stack: Canvas behind (z:0) + SVG (z:1) + Canvas front (z:2) + FogOfWar (z:3) -->
   <div
     class="game-canvas-wrapper"
     style="position: relative"
@@ -27,6 +27,14 @@
       :height="canvasHeight"
       style="position: absolute; top: 0; left: 0; z-index: 2"
     />
+    <!-- Layer 3: FogOfWar SVG overlay — fog of war mask -->
+    <FogOfWar
+      :fog-polygon="fogPolygon"
+      :camera-x="camera.x"
+      :camera-y="camera.y"
+      :width="canvasWidth"
+      :height="canvasHeight"
+    />
     <!-- HUD: ability indicator overlaid on top of all layers -->
     <HUD />
   </div>
@@ -35,6 +43,8 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
 import HUD from './HUD.vue';
+import FogOfWar from './FogOfWar.vue';
+import { useRenderer } from '../../composables/useRenderer';
 
 /** Default viewport width in pixels. */
 const BASE_W = 800;
@@ -44,6 +54,12 @@ const BASE_H = 600;
 /** Reactive canvas/SVG dimensions — updated when entering/leaving fullscreen. */
 const canvasWidth = ref(BASE_W);
 const canvasHeight = ref(BASE_H);
+
+/**
+ * Renderer state: camera position and fog-of-war polygon.
+ * useRenderer manages the rAF loop and updates fog each tick.
+ */
+const { camera, fogPolygon, start: startRenderer, stop: stopRenderer } = useRenderer();
 
 /**
  * Recalculate canvas dimensions on fullscreen change.
@@ -63,9 +79,11 @@ function onFullscreenChange(): void {
 
 onMounted(() => {
   document.addEventListener('fullscreenchange', onFullscreenChange);
+  startRenderer();
 });
 
 onUnmounted(() => {
   document.removeEventListener('fullscreenchange', onFullscreenChange);
+  stopRenderer();
 });
 </script>
