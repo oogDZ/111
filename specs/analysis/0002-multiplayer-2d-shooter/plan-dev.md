@@ -32,11 +32,11 @@ milestone: v0.1.0
 - **Type:** infra
 
 Подзадачи:
-- [ ] 1.1. Создать корневой `package.json` с workspaces: `["src/game-client", "src/game-server", "src/auth"]`
-- [ ] 1.2. Создать директории `src/game-client/`, `src/game-server/`, `src/auth/`, `shared/`, `tests/`, `platform/`
-- [ ] 1.3. Создать корневой `.gitignore` (node_modules, dist, .env, prisma/migrations lock)
-- [ ] 1.4. Создать корневой `tsconfig.base.json` с общими компиляторными настройками и path alias `@shared/*`
-- [ ] 1.5. Создать `shared/game.ts` — пустой файл-заглушку для shared-типов (заполняется в TASK-2) (deps: 1.4)
+- [x] 1.1. Создать корневой `package.json` с workspaces: `["src/game-client", "src/game-server", "src/auth"]`
+- [x] 1.2. Создать директории `src/game-client/`, `src/game-server/`, `src/auth/`, `shared/`, `tests/`, `platform/`
+- [x] 1.3. Создать корневой `.gitignore` (node_modules, dist, .env, prisma/migrations lock)
+- [x] 1.4. Создать корневой `tsconfig.base.json` с общими компиляторными настройками и path alias `@shared/*`
+- [x] 1.5. Создать `shared/game.ts` — пустой файл-заглушку для shared-типов (заполняется в TASK-2) (deps: 1.4)
 
 #### TASK-2: Shared-типы игровых событий Socket.IO
 - **Сложность:** 3/10
