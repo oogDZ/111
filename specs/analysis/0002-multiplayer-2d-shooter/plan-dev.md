@@ -590,9 +590,9 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 31.1. Создать `src/game-server/tests/integration/disconnect.test.ts` — мокировать `authService.reportMatchResult` через `jest.spyOn`; подключить Socket.IO клиент с `connection_with_jwt` fixture (авторизованный)
-- [ ] 31.2. Тест TC-34: клиент отключается — `reportMatchResult` вызван один раз с `{userId, kills, deaths, timePlayed}` из fixture `authorized_disconnect`; гостевой клиент отключается — `reportMatchResult` НЕ вызван
-- [ ] 31.3. Тест TC-35: мокировать `fetch` так, чтобы первые 3 вызова возвращали 503, 4-й — успех; проверить `reportMatchResult` с fixture `auth_retry_scenario` — вызовов fetch = 4; задержки 1s, 2s, 4s использованы; игра не блокируется (использовать `jest.useFakeTimers()`) (deps: 31.2)
+- [x] 31.1. Создать `src/game-server/tests/integration/disconnect.test.ts` — мокировать `authService.reportMatchResult` через `jest.spyOn`; подключить Socket.IO клиент с `connection_with_jwt` fixture (авторизованный)
+- [x] 31.2. Тест TC-34: клиент отключается — `reportMatchResult` вызван один раз с `{userId, kills, deaths, timePlayed}` из fixture `authorized_disconnect`; гостевой клиент отключается — `reportMatchResult` НЕ вызван
+- [x] 31.3. Тест TC-35: мокировать `fetch` так, чтобы первые 3 вызова возвращали 503, 4-й — успех; проверить `reportMatchResult` с fixture `auth_retry_scenario` — вызовов fetch = 4; задержки 1s, 2s, 4s использованы; игра не блокируется (использовать `jest.useFakeTimers()`) (deps: 31.2)
 
 #### TASK-32: Load-тест broadcast 20 игроков (gameStateDelta latency)
 - **Сложность:** 4/10
