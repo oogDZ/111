@@ -161,11 +161,12 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 35.1. Создать `src/game-client/composables/useGameInput.ts` — слушать `keydown`/`keyup` на `window`: WASD → формировать вектор движения; Q → ability; throttle отправки `playerMove` до 20/сек (50ms интервал через `setInterval` или `requestAnimationFrame`); повторные нажатия в пределах 50ms объединяются (TC-5)
-- [ ] 35.2. Реализовать отправку `playerMove({x, y, angle})` через `socket.emit` — вычислять `angle` от позиции курсора мыши относительно центра canvas; слушать `mousemove` на игровом canvas (deps: 35.1)
-- [ ] 35.3. Реализовать ЛКМ (`mousedown`, кнопка 0) → `socket.emit("playerShoot", {x, y, angle, type: "normal"})`; немедленное визуальное отображение снаряда на клиенте до подтверждения (TC-6)
-- [ ] 35.4. Реализовать ПКМ (`mousedown`, кнопка 2) для Снайпера: зажать ПКМ → viewport zoom ×1.6 (scale CSS transform или camera scale), прицельная рамка через SVG circle; отпустить → вернуть scale 1.0 (TC-7)
-- [ ] 35.5. Реализовать Q-ability по классу: `"sniper"` → `socket.emit("playerAbility", {class: "sniper"})`; `"tank"` → показать индикатор зарядки 1 секунду, затем emit (TC-9); `"assault"` → emit мгновенно (TC-10); проверять кулдаун из gameStore перед emit (deps: 35.1)
+- [x] 35.1. Создать `src/game-client/composables/useGameInput.ts` — слушать `keydown`/`keyup` на `window`: WASD → формировать вектор движения; Q → ability; throttle отправки `playerMove` до 20/сек (50ms интервал через `setInterval` или `requestAnimationFrame`); повторные нажатия в пределах 50ms объединяются (TC-5)
+- [x] 35.2. Реализовать отправку `playerMove({x, y, angle})` через `socket.emit` — вычислять `angle` от позиции курсора мыши относительно центра canvas; слушать `mousemove` на игровом canvas (deps: 35.1)
+- [x] 35.3. Реализовать ЛКМ (`mousedown`, кнопка 0) → `socket.emit("playerShoot", {x, y, angle, type: "normal"})`; немедленное визуальное отображение снаряда на клиенте до подтверждения (TC-6)
+- [x] 35.4. Реализовать ПКМ (`mousedown`, кнопка 2) для Снайпера: зажать ПКМ → viewport zoom ×1.6 (scale CSS transform или camera scale), прицельная рамка через SVG circle; отпустить → вернуть scale 1.0 (TC-7)
+- [x] 35.5. Реализовать Q-ability по классу: `"sniper"` → `socket.emit("playerAbility", {class: "sniper"})`; `"tank"` → показать индикатор зарядки 1 секунду, затем emit (TC-9); `"assault"` → emit мгновенно (TC-10); проверять кулдаун из gameStore перед emit (deps: 35.1)
+- [x] 35.6. [Флаг] Добавить в gameStore `abilityCooldownActive`/`abilityCharging`/`triggerAbilityCooldown()` для UI-индикатора кулдауна (дублирует серверный кулдаун — только UI, сервер авторитетен)
 
 #### TASK-36: useFogOfWar composable (ray-casting)
 - **Сложность:** 7/10
