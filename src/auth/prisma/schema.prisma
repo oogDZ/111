@@ -1,0 +1,32 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  username     String      @unique @db.VarChar(20)
+  passwordHash String      @map("password_hash") @db.VarChar(60)
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz()
+  playerStats  PlayerStats?
+
+  @@map("users")
+}
+
+model PlayerStats {
+  userId     String   @id @map("user_id") @db.Uuid
+  kills      Int      @default(0)
+  deaths     Int      @default(0)
+  timePlayed Int      @default(0) @map("time_played")
+  updatedAt  DateTime @default(now()) @map("updated_at") @db.Timestamptz()
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("player_stats")
+}

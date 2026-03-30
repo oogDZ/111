@@ -30,9 +30,10 @@ import sys
 
 # Regex: {NNNN}-{topic} — имя ветки = имя папки analysis chain
 # - NNNN: ровно 4 цифры (номер анализа)
-# - topic: kebab-case, каждая часть начинается с буквы
+# - topic: kebab-case (lowercase letters, digits, hyphens); каждая часть — [a-z0-9]+
+#   Допустимы сегменты, начинающиеся с цифры (например, 2d, 3d, 4k)
 BRANCH_PATTERN = re.compile(
-    r'^\d{4}-[a-z][a-z0-9]*(-[a-z][a-z0-9]*)*$'
+    r'^\d{4}-[a-z0-9]+(-[a-z0-9]+)*$'
 )
 
 SKIP_BRANCHES = ("main", "master", "develop", "release", "hotfix")
@@ -137,7 +138,7 @@ def validate_format(branch_name: str) -> list[tuple[str, str]]:
     elif not BRANCH_PATTERN.match(branch_name):
         # BR002/BR003: Полный regex не прошёл (проверяем только если NNNN-префикс есть)
         desc_part = branch_name[5:]  # после NNNN-
-        if desc_part != desc_part.lower() or not re.match(r'^[a-z][a-z0-9]*(-[a-z][a-z0-9]*)*$', desc_part):
+        if desc_part != desc_part.lower() or not re.match(r'^[a-z0-9]+(-[a-z0-9]+)*$', desc_part):
             errors.append(("BR003", ERROR_CODES["BR003"] + f": '{desc_part}'"))
         else:
             errors.append(("BR002", ERROR_CODES["BR002"] + f": '{branch_name}'"))

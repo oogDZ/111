@@ -36,6 +36,8 @@ node_modules/
 .env
 .env.local
 .env.*.local
+config/dev/.env
+config/test/.env
 
 # Данные и бэкапы
 *.db
@@ -63,3 +65,10 @@ coverage.xml
 dist/
 build/
 *.egg-info/
+
+# Prisma
+prisma/migrations/*.lock
+
+# Coverage (Node.js)
+coverage/
+src/auth/tests/*.js

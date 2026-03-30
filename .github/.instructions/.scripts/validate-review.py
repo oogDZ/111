@@ -34,6 +34,9 @@ ITERATION_HEADING_REGEX = re.compile(r'^## Итерация (\d+)', re.MULTILINE
 VERDICT_REGEX = re.compile(r'^\*\*Вердикт:\*\*\s*(READY|NOT READY|CONFLICT)', re.MULTILINE)
 FRONTMATTER_STATUS_REGEX = re.compile(r'^status:\s*(.+)$', re.MULTILINE)
 
+# Статусы plan-dev.md, при которых ревью ещё не проводится (фаза разработки)
+PLAN_DEV_SKIP_STATUSES = {"RUNNING", "DRAFT", "WAITING"}
+
 ERROR_CODES = {
     "RHK001": "review.md не найден при наличии analysis chain",
     "RHK002": "status не RESOLVED",
@@ -66,6 +69,21 @@ def get_current_branch() -> str:
         return result.stdout.strip()
     except subprocess.CalledProcessError:
         return ""
+
+
+def get_plan_dev_status(analysis_dir: Path) -> str:
+    """Извлечь status из plan-dev.md frontmatter."""
+    plan_dev = analysis_dir / "plan-dev.md"
+    if not plan_dev.exists():
+        return ""
+    try:
+        content = plan_dev.read_text(encoding="utf-8")
+        match = FRONTMATTER_STATUS_REGEX.search(content)
+        if match:
+            return match.group(1).strip()
+    except Exception:
+        pass
+    return ""
 
 
 def get_review_status(content: str) -> str:
@@ -157,6 +175,11 @@ def run(branch: str, review_path_override: str | None, repo_root: Path) -> bool:
     analysis_dir = repo_root / "specs" / "analysis" / branch
     if not analysis_dir.exists() or not FOLDER_REGEX.match(branch):
         return True  # Нет analysis chain — пропустить
+
+    # Пропустить если plan-dev.md ещё в фазе разработки (RUNNING/DRAFT/WAITING)
+    plan_dev_status = get_plan_dev_status(analysis_dir)
+    if plan_dev_status in PLAN_DEV_SKIP_STATUSES:
+        return True  # Ревью проводится после завершения разработки
 
     # Ищем review.md
     review_path = analysis_dir / "review.md"

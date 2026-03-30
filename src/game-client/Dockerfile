@@ -1,47 +1,55 @@
-# === Builder ===
-FROM node:20-slim AS builder
+# === Dev stage (Vite dev server for docker-compose.dev.yml) ===
+FROM node:20-alpine AS dev
 WORKDIR /app
 
-# Install dependencies (layer cache: package files before code)
-COPY package.json package-lock.json ./
-RUN npm ci
+# Copy root-level config for TypeScript and workspaces
+COPY package.json tsconfig.base.json ./
 
-# Copy source and build
-COPY tsconfig.json ./
-COPY vite.config.ts ./
-COPY index.html ./
-COPY src ./src
-COPY public ./public
+# Copy shared types (required for @shared/game alias)
+COPY shared/ ./shared/
+
+# Copy game-client files
+COPY src/game-client/package.json ./src/game-client/package.json
+COPY src/game-client/package-lock.json* ./src/game-client/
+
+# Install dependencies
+WORKDIR /app/src/game-client
+RUN npm install
+
+# Copy game-client source
+WORKDIR /app
+COPY src/game-client/ ./src/game-client/
+
+WORKDIR /app/src/game-client
+
+EXPOSE 5173
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+
+# === Build stage (compile Vue app to static assets) ===
+FROM node:20-alpine AS build-stage
+WORKDIR /app
+
+# Copy root-level config for TypeScript and workspaces
+COPY package.json tsconfig.base.json ./
+
+# Copy shared types
+COPY shared/ ./shared/
+
+COPY src/game-client/package.json ./src/game-client/package.json
+COPY src/game-client/package-lock.json* ./src/game-client/
+
+WORKDIR /app/src/game-client
+RUN npm install
+
+WORKDIR /app
+COPY src/game-client/ ./src/game-client/
+
+WORKDIR /app/src/game-client
 RUN npm run build
 
-# === Development ===
-FROM node:20-slim AS development
-WORKDIR /app
+# === Production stage (nginx to serve static assets) ===
+FROM nginx:alpine AS production
+COPY --from=build-stage /app/src/game-client/dist /usr/share/nginx/html
 
-RUN addgroup --system app && adduser --system --group app
-
-COPY package.json package-lock.json ./
-RUN npm ci
-
-COPY tsconfig.json ./
-COPY vite.config.ts ./
-COPY index.html ./
-COPY src ./src
-COPY public ./public
-
-USER app
-CMD ["npx", "vite", "--host", "0.0.0.0", "--port", "5173"]
-
-# === Production ===
-FROM node:20-slim AS production
-WORKDIR /app
-
-RUN addgroup --system app && adduser --system --group app
-
-# Serve built assets (use serve or nginx — serve used here for node consistency)
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/package.json ./package.json
-
-USER app
-CMD ["npx", "serve", "-s", "dist", "-l", "5173"]
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]

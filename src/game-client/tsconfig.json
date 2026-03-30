@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@shared/game": ["../../shared/game.ts"]
+    },
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "jsx": "preserve"
+  },
+  "include": ["app/**/*", "components/**/*", "composables/**/*", "services/**/*", "stores/**/*", "tests/**/*", "types/**/*", "vite.config.ts", "*.ts"]
+}
