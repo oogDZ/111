@@ -44,6 +44,9 @@
     <!-- HUD: ability indicator overlaid on top of all layers -->
     <HUD />
 
+    <!-- Death overlay: shown when local player is killed (TC-14) -->
+    <DeathOverlay />
+
     <!-- Canvas behaviour sub-components (no visible DOM output) -->
     <CanvasBehind
       :canvas="canvasBehindRef"
@@ -69,6 +72,7 @@ import HUD from './HUD.vue';
 import FogOfWar from './FogOfWar.vue';
 import CanvasBehind from './CanvasBehind.vue';
 import CanvasFront from './CanvasFront.vue';
+import DeathOverlay from '../ui/DeathOverlay.vue';
 import { useRenderer } from '../../composables/useRenderer';
 import { useGameStore } from '../../stores/gameStore';
 import { useSocket } from '../../composables/useSocket';

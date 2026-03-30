@@ -269,9 +269,9 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 42.1. Создать `src/game-client/components/ui/ClassSelectScreen.vue` — отображать после получения `gameState` (пока localPlayer.class === null); три кнопки: Снайпер, Танк, Штурмовик; при выборе — `socket.emit("playerJoin", {class, name})`; переходить к GameCanvas (TC-3, TC-4)
-- [ ] 42.2. Создать `src/game-client/components/ui/DeathOverlay.vue` — показывать при `playerDied.playerId === localPlayerId`; отображать таймер 30 секунд обратного отсчёта (setInterval, убывание каждую секунду); кнопка «Возродиться» `disabled` первые 30 секунд (TC-14)
-- [ ] 42.3. Реализовать активацию кнопки «Возродиться» после 30 секунд: выбор нового класса из трёх опций; при подтверждении — `socket.emit("playerRespawn", {class})`; скрыть DeathOverlay при получении `playerSpawned` для localPlayerId (deps: 42.2)
+- [x] 42.1. Создать `src/game-client/components/ui/ClassSelectScreen.vue` — отображать после получения `gameState` (пока localPlayer.class === null); три кнопки: Снайпер, Танк, Штурмовик; при выборе — `socket.emit("playerJoin", {class, name})`; переходить к GameCanvas (TC-3, TC-4)
+- [x] 42.2. Создать `src/game-client/components/ui/DeathOverlay.vue` — показывать при `playerDied.playerId === localPlayerId`; отображать таймер 30 секунд обратного отсчёта (setInterval, убывание каждую секунду); кнопка «Возродиться» `disabled` первые 30 секунд (TC-14)
+- [x] 42.3. Реализовать активацию кнопки «Возродиться» после 30 секунд: выбор нового класса из трёх опций; при подтверждении — `socket.emit("playerRespawn", {class})`; скрыть DeathOverlay при получении `playerSpawned` для localPlayerId (deps: 42.2)
 
 #### TASK-43: authApi.ts + AuthScreen.vue (гостевой вход, логин, регистрация)
 - **Сложность:** 4/10
@@ -315,10 +315,10 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 45.1. Создать `src/game-client/tests/unit/socketEvents.test.ts` — мокировать socket.io-client; тест TC-12: получение `gameStateDelta` с fixture `game_state_delta` → `gameStore.players` обновлён; позиции интерполируются (проверить промежуточное значение между prev и target)
-- [ ] 45.2. Тест TC-13: получение `playerHit` с fixture `player_hit_event` → в CanvasFront создаются частицы (particles.length > 0); screen shake активирован (shakeRemaining > 0) для localPlayerId
-- [ ] 45.3. Тест TC-14: получение `playerDied` с fixture `player_death_event` для localPlayerId → DeathOverlay visible; кнопка «Возродиться» disabled; через 30 секунд (fake timers) кнопка enabled (deps: TASK-42)
-- [ ] 45.4. Тест TC-15: получение `playerLeft` с fixture `player_left_event` → `gameStore.players` не содержит playerId; SvgLayer не рендерит соответствующий `<circle>` (deps: TASK-38)
+- [x] 45.1. Создать `src/game-client/tests/unit/socketEvents.test.ts` — мокировать socket.io-client; тест TC-12: получение `gameStateDelta` с fixture `game_state_delta` → `gameStore.players` обновлён; позиции интерполируются (проверить промежуточное значение между prev и target)
+- [x] 45.2. Тест TC-13: получение `playerHit` с fixture `player_hit_event` → в CanvasFront создаются частицы (particles.length > 0); screen shake активирован (shakeRemaining > 0) для localPlayerId
+- [x] 45.3. Тест TC-14: получение `playerDied` с fixture `player_death_event` для localPlayerId → DeathOverlay visible; кнопка «Возродиться» disabled; через 30 секунд (fake timers) кнопка enabled (deps: TASK-42)
+- [x] 45.4. Тест TC-15: получение `playerLeft` с fixture `player_left_event` → `gameStore.players` не содержит playerId; SvgLayer не рендерит соответствующий `<circle>` (deps: TASK-38)
 
 #### TASK-46: Unit-тест инициализации 3 слоёв рендеринга (TC-71)
 - **Сложность:** 3/10
