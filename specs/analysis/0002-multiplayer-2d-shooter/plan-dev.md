@@ -620,11 +620,11 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 7.1. Создать `src/auth/package.json` с зависимостями: express, prisma, @prisma/client, jsonwebtoken, bcryptjs, rate-limiter-flexible, cookie-parser; devDependencies: typescript, @types/* , ts-node-dev, jest, @types/jest, supertest, @types/supertest
-- [ ] 7.2. Создать `src/auth/tsconfig.json` (extends `../../tsconfig.base.json`), outDir: `dist`, rootDir: `src`, включить `prisma/` в exclude
-- [ ] 7.3. Создать `src/auth/prisma/schema.prisma` с моделями `User` (id UUID, username VARCHAR(20) UNIQUE, password_hash VARCHAR(60), created_at) и `PlayerStats` (user_id UUID PK FK → User, kills, deaths, time_played, updated_at) согласно SVC-3 § 3
-- [ ] 7.4. Выполнить `prisma migrate dev --name init` для генерации первой миграции в `src/auth/prisma/migrations/`
-- [ ] 7.5. Выполнить `prisma generate` для генерации Prisma Client TypeScript-клиента (deps: 7.3, 7.4)
+- [x] 7.1. Создать `src/auth/package.json` с зависимостями: express, prisma, @prisma/client, jsonwebtoken, bcryptjs, rate-limiter-flexible, cookie-parser; devDependencies: typescript, @types/* , ts-node-dev, jest, @types/jest, supertest, @types/supertest
+- [x] 7.2. Создать `src/auth/tsconfig.json` (extends `../../tsconfig.base.json`), outDir: `dist`, rootDir: `src`, включить `prisma/` в exclude
+- [x] 7.3. Создать `src/auth/prisma/schema.prisma` с моделями `User` (id UUID, username VARCHAR(20) UNIQUE, password_hash VARCHAR(60), created_at) и `PlayerStats` (user_id UUID PK FK → User, kills, deaths, time_played, updated_at) согласно SVC-3 § 3
+- [x] 7.4. Выполнить `prisma migrate dev --name init` для генерации первой миграции в `src/auth/prisma/migrations/`
+- [x] 7.5. Выполнить `prisma generate` для генерации Prisma Client TypeScript-клиента (deps: 7.3, 7.4)
 
 #### TASK-8: Express app — точка входа, middleware, маршруты
 - **Сложность:** 4/10
