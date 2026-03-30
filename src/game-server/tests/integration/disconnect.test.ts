@@ -428,4 +428,82 @@ describe("TC-35 — authService: exponential backoff retry при 503", () => {
       }
     },
   );
+
+  it(
+    "TC-35 — 404 от auth: не повторяет запрос (только 1 вызов fetch)",
+    async () => {
+      const mockFetch = jest.fn().mockResolvedValue({
+        ok: false,
+        status: 404,
+      } as Response);
+
+      const originalFetch = global.fetch;
+      global.fetch = mockFetch;
+
+      try {
+        const { reportMatchResult } =
+          await import("../../src/services/authService");
+
+        reportMatchResult(
+          auth_retry_scenario.userId,
+          auth_retry_scenario.kills,
+          auth_retry_scenario.deaths,
+          auth_retry_scenario.timePlayed,
+        );
+
+        // Flush initial attempt
+        await Promise.resolve();
+        await Promise.resolve();
+
+        // Advance past all possible retry delays — should NOT trigger more calls
+        await jest.advanceTimersByTimeAsync(10000);
+        await Promise.resolve();
+        await Promise.resolve();
+
+        // Only 1 attempt — 404 is non-retriable
+        expect(mockFetch).toHaveBeenCalledTimes(1);
+      } finally {
+        global.fetch = originalFetch;
+      }
+    },
+  );
+
+  it(
+    "TC-35 — 401 от auth: не повторяет запрос (только 1 вызов fetch)",
+    async () => {
+      const mockFetch = jest.fn().mockResolvedValue({
+        ok: false,
+        status: 401,
+      } as Response);
+
+      const originalFetch = global.fetch;
+      global.fetch = mockFetch;
+
+      try {
+        const { reportMatchResult } =
+          await import("../../src/services/authService");
+
+        reportMatchResult(
+          auth_retry_scenario.userId,
+          auth_retry_scenario.kills,
+          auth_retry_scenario.deaths,
+          auth_retry_scenario.timePlayed,
+        );
+
+        // Flush initial attempt
+        await Promise.resolve();
+        await Promise.resolve();
+
+        // Advance past all possible retry delays — should NOT trigger more calls
+        await jest.advanceTimersByTimeAsync(10000);
+        await Promise.resolve();
+        await Promise.resolve();
+
+        // Only 1 attempt — 401 is non-retriable
+        expect(mockFetch).toHaveBeenCalledTimes(1);
+      } finally {
+        global.fetch = originalFetch;
+      }
+    },
+  );
 });

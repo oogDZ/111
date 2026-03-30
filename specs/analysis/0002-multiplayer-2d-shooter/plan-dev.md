@@ -94,9 +94,9 @@ milestone: v0.1.0
 - **Type:** infra
 
 Подзадачи:
-- [ ] 5.1. Создать `src/auth/Dockerfile`: multi-stage (builder → runner), Node.js 20 LTS Alpine, копирование `shared/` для TypeScript types, `prisma generate`, `npm run build`
-- [ ] 5.2. Создать `src/game-server/Dockerfile`: multi-stage, Node.js 20 LTS Alpine, копирование `shared/` для `@shared/game` alias
-- [ ] 5.3. Создать `src/game-client/Dockerfile`: stage `dev` — Vite dev server (порт 5173 + proxy); stage `build` — `npm run build` → nginx (deps: 5.1, 5.2)
+- [x] 5.1. Создать `src/auth/Dockerfile`: multi-stage (builder → runner), Node.js 20 LTS Alpine, копирование `shared/` для TypeScript types, `prisma generate`, `npm run build`
+- [x] 5.2. Создать `src/game-server/Dockerfile`: multi-stage, Node.js 20 LTS Alpine, копирование `shared/` для `@shared/game` alias
+- [x] 5.3. Создать `src/game-client/Dockerfile`: stage `dev` — Vite dev server (порт 5173 + proxy); stage `build` — `npm run build` → nginx (deps: 5.1, 5.2)
 
 #### TASK-6: CI pipeline (GitHub Actions)
 - **Сложность:** 5/10
@@ -486,9 +486,9 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 24.1. Создать `src/game-server/services/authService.ts` — функция `reportMatchResult(userId, kills, deaths, timePlayed)`: отправить `POST {AUTH_URL}/internal/match-result` с заголовком `X-Internal-Secret: INTERNAL_SECRET` и body `{userId, kills, deaths, timePlayed}`; использовать `fetch` (Node 20 native)
-- [ ] 24.2. Реализовать retry логику: при сетевой ошибке или статусе >= 500 — повторить до 3 раз с задержками 1000ms, 2000ms, 4000ms (exponential backoff); после исчерпания попыток — логировать ошибку через `console.error`, не бросать исключение (не блокировать игру) (deps: 24.1)
-- [ ] 24.3. Обработать 404 (userId не найден) — логировать как WARNING, не повторять; 401 — логировать как ERROR (неверный INTERNAL_SECRET), не повторять (deps: 24.1)
+- [x] 24.1. Создать `src/game-server/services/authService.ts` — функция `reportMatchResult(userId, kills, deaths, timePlayed)`: отправить `POST {AUTH_URL}/internal/match-result` с заголовком `X-Internal-Secret: INTERNAL_SECRET` и body `{userId, kills, deaths, timePlayed}`; использовать `fetch` (Node 20 native)
+- [x] 24.2. Реализовать retry логику: при сетевой ошибке или статусе >= 500 — повторить до 3 раз с задержками 1000ms, 2000ms, 4000ms (exponential backoff); после исчерпания попыток — логировать ошибку через `console.error`, не бросать исключение (не блокировать игру) (deps: 24.1)
+- [x] 24.3. Обработать 404 (userId не найден) — логировать как WARNING, не повторять; 401 — логировать как ERROR (неверный INTERNAL_SECRET), не повторять (deps: 24.1)
 
 #### TASK-25: Unit-тесты PhysicsEngine (коллизии AABB, circle, dash)
 - **Сложность:** 4/10

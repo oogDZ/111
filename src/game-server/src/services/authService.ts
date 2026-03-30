@@ -10,6 +10,14 @@ const INTERNAL_SECRET = process.env["INTERNAL_SECRET"] ?? "";
 
 const RETRY_DELAYS_MS = [1000, 2000, 4000];
 
+// Sentinel error class for non-retriable responses (401, 404)
+class NonRetriableError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "NonRetriableError";
+  }
+}
+
 async function postMatchResult(
   userId: string,
   kills: number,
@@ -26,9 +34,27 @@ async function postMatchResult(
     body: JSON.stringify({ userId, kills, deaths, timePlayed }),
   });
 
-  if (!response.ok) {
-    throw new Error(`auth responded with status ${response.status} (attempt ${attempt})`);
+  if (response.ok) {
+    return;
   }
+
+  if (response.status === 404) {
+    // userId не найден — логировать WARNING, не повторять
+    console.warn(
+      `[authService] userId=${userId} not found in auth (404) — match-result not recorded`,
+    );
+    throw new NonRetriableError(`auth 404: userId=${userId} not found`);
+  }
+
+  if (response.status === 401) {
+    // Неверный INTERNAL_SECRET — логировать ERROR, не повторять
+    console.error(
+      `[authService] INTERNAL_SECRET rejected by auth (401) — check configuration`,
+    );
+    throw new NonRetriableError("auth 401: invalid INTERNAL_SECRET");
+  }
+
+  throw new Error(`auth responded with status ${response.status} (attempt ${attempt})`);
 }
 
 async function reportMatchResultWithRetry(
@@ -42,6 +68,11 @@ async function reportMatchResultWithRetry(
       await postMatchResult(userId, kills, deaths, timePlayed, i + 1);
       return;
     } catch (err) {
+      // Non-retriable errors (401, 404) — stop immediately, already logged
+      if (err instanceof NonRetriableError) {
+        return;
+      }
+
       if (i < RETRY_DELAYS_MS.length) {
         const delay = RETRY_DELAYS_MS[i]!;
         await new Promise<void>((resolve) => setTimeout(resolve, delay));
