@@ -785,9 +785,9 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 49.1. Создать `tests/e2e/specs/guestJoin.spec.ts` — Playwright test: открыть `baseURL`, дождаться загрузки AuthScreen (`data-testid="auth-screen"`)
-- [ ] 49.2. Кликнуть кнопку «Играть как гость» — дождаться ClassSelectScreen (`data-testid="class-select-screen"`) с тремя опциями (Снайпер, Танк, Штурмовик) в течение 5 секунд; fixture: `e2e_guest_join` (deps: 49.1)
-- [ ] 49.3. Выбрать класс «Снайпер» → Socket.IO событие `playerJoin` отправляется; дождаться `data-testid="game-canvas"` в DOM; проверить gameStateDelta поступает (через socketHelper) в течение 3 секунд (deps: 49.2)
+- [x] 49.1. Создать `tests/e2e/specs/guestJoin.spec.ts` — Playwright test: открыть `baseURL`, дождаться загрузки AuthScreen (`data-testid="auth-screen"`)
+- [x] 49.2. Кликнуть кнопку «Играть как гость» — дождаться ClassSelectScreen (`data-testid="class-select-screen"`) с тремя опциями (Снайпер, Танк, Штурмовик) в течение 5 секунд; fixture: `e2e_guest_join` (deps: 49.1)
+- [x] 49.3. Выбрать класс «Снайпер» → Socket.IO событие `playerJoin` отправляется; дождаться `data-testid="game-canvas"` в DOM; проверить gameStateDelta поступает (через socketHelper) в течение 3 секунд (deps: 49.2)
 
 #### TASK-50: E2E-тест регистрации и входа (TC-60)
 - **Сложность:** 4/10
@@ -799,9 +799,9 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 50.1. Создать `tests/e2e/specs/registerLogin.spec.ts` — POST `/api/v1/auth/register` с fixture `e2e_register_login` через authHelper; проверить ответ 201 с `{id, username}` (deps: предыдущие подзадачи)
-- [ ] 50.2. POST `/api/v1/auth/login` → ответ 200, Set-Cookie `token=<JWT>; HttpOnly`; сохранить cookie (deps: 50.1)
-- [ ] 50.3. GET `/api/v1/auth/me` с cookie → ответ 200 с `{id, username, stats: {kills: 0, deaths: 0, timePlayed: 0}}`; статистика нулевая для нового аккаунта (deps: 50.2)
+- [x] 50.1. Создать `tests/e2e/specs/registerLogin.spec.ts` — POST `/api/v1/auth/register` с fixture `e2e_register_login` через authHelper; проверить ответ 201 с `{id, username}` (deps: предыдущие подзадачи)
+- [x] 50.2. POST `/api/v1/auth/login` → ответ 200, Set-Cookie `token=<JWT>; HttpOnly`; сохранить cookie (deps: 50.1)
+- [x] 50.3. GET `/api/v1/auth/me` с cookie → ответ 200 с `{id, username, stats: {kills: 0, deaths: 0, timePlayed: 0}}`; статистика нулевая для нового аккаунта (deps: 50.2)
 
 #### TASK-51: E2E-тест дублирующегося username (TC-61)
 - **Сложность:** 3/10
@@ -813,8 +813,8 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 51.1. Создать `tests/e2e/specs/duplicateUsername.spec.ts` — зарегистрировать пользователя `taken_user` через authHelper; попытаться зарегистрировать второй раз с тем же username (fixture `e2e_duplicate_username`) (deps: предыдущие подзадачи)
-- [ ] 51.2. Проверить ответ 409 с `{"error": {"code": "CONFLICT"}}`; в таблице `users` только одна запись для данного username (deps: 51.1)
+- [x] 51.1. Создать `tests/e2e/specs/duplicateUsername.spec.ts` — зарегистрировать пользователя `taken_user` через authHelper; попытаться зарегистрировать второй раз с тем же username (fixture `e2e_duplicate_username`) (deps: предыдущие подзадачи)
+- [x] 51.2. Проверить ответ 409 с `{"error": {"code": "CONFLICT"}}`; в таблице `users` только одна запись для данного username (deps: 51.1)
 
 #### TASK-52: Integration-тест rate limiting (TC-62)
 - **Сложность:** 3/10
@@ -826,8 +826,8 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 52.1. Создать `tests/e2e/specs/rateLimit.spec.ts` — отправить 6 запросов `POST /api/v1/auth/login` с неверными credentials (fixture `e2e_rate_limit`) с одного IP через authHelper; проверить первые 6 возвращают 401 (deps: предыдущие подзадачи)
-- [ ] 52.2. Отправить 7-й запрос — проверить ответ 429 с `{"error": {"code": "RATE_LIMITED", "message": "Too many login attempts, try again in 60s"}}` (deps: 52.1)
+- [x] 52.1. Создать `tests/e2e/specs/rateLimit.spec.ts` — отправить 6 запросов `POST /api/v1/auth/login` с неверными credentials (fixture `e2e_rate_limit`) с одного IP через authHelper; проверить первые 6 возвращают 401 (deps: предыдущие подзадачи)
+- [x] 52.2. Отправить 7-й запрос — проверить ответ 429 с `{"error": {"code": "RATE_LIMITED", "message": "Too many login attempts, try again in 60s"}}` (deps: 52.1)
 
 #### TASK-53: E2E-тест мультиплеера 2 игрока — стрельба и HP (TC-63)
 - **Сложность:** 6/10
