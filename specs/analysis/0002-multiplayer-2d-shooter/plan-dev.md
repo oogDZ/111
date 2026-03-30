@@ -839,9 +839,9 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 53.1. Создать `tests/e2e/specs/multiplayer.spec.ts` — подключить двух Socket.IO клиентов (`e2e_two_players`) через socketHelper; оба отправляют `playerJoin({class, name})` и получают `gameState` (deps: предыдущие подзадачи)
-- [ ] 53.2. Игрок P1 (assault) отправляет `playerShoot` в направлении P2 (sniper, стоящего неподвижно) — через ≤ 3 тиков (150ms) P2 получает `gameStateDelta` с обновлённым HP < 100; P1 получает broadcast `playerHit` (deps: 53.1)
-- [ ] 53.3. Проверить через socketHelper: `gameStateDelta` для P2 содержит `hp < 100`; broadcast достигает обоих клиентов (deps: 53.2)
+- [x] 53.1. Создать `tests/e2e/specs/multiplayer.spec.ts` — подключить двух Socket.IO клиентов (`e2e_two_players`) через socketHelper; оба отправляют `playerJoin({class, name})` и получают `gameState` (deps: предыдущие подзадачи)
+- [x] 53.2. Игрок P1 (assault) отправляет `playerShoot` в направлении P2 (sniper, стоящего неподвижно) — через ≤ 3 тиков (150ms) P2 получает `gameStateDelta` с обновлённым HP < 100; P1 получает broadcast `playerHit` (deps: 53.1)
+- [x] 53.3. Проверить через socketHelper: `gameStateDelta` для P2 содержит `hp < 100`; broadcast достигает обоих клиентов (deps: 53.2)
 
 #### TASK-54: E2E-тест смерти и респауна (TC-64)
 - **Сложность:** 6/10
@@ -895,9 +895,9 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 57.1. Создать `tests/e2e/specs/fullFlow.spec.ts` — зарегистрировать авторизованного игрока и гостевого оппонента (fixture `e2e_full_flow`); оба подключаются через socketHelper (deps: предыдущие подзадачи)
-- [ ] 57.2. Авторизованный игрок убивает гостя (повторные `playerShoot` до `playerDied`); дождаться получения `playerDied` обоими (deps: 57.1)
-- [ ] 57.3. Авторизованный игрок отключается; подождать 500ms (retry backoff); GET `/api/v1/auth/me` с JWT cookie → `stats.kills === 1`; убедиться `stats.deaths === 0` (deps: 57.2)
+- [x] 57.1. Создать `tests/e2e/specs/fullFlow.spec.ts` — зарегистрировать авторизованного игрока и гостевого оппонента (fixture `e2e_full_flow`); оба подключаются через socketHelper (deps: предыдущие подзадачи)
+- [x] 57.2. Авторизованный игрок убивает гостя (повторные `playerShoot` до `playerDied`); дождаться получения `playerDied` обоими (deps: 57.1)
+- [x] 57.3. Авторизованный игрок отключается; подождать 500ms (retry backoff); GET `/api/v1/auth/me` с JWT cookie → `stats.kills === 1`; убедиться `stats.deaths === 0` (deps: 57.2)
 
 #### TASK-58: Load-тест 10 игроков — latency gameStateDelta (TC-68)
 - **Сложность:** 6/10
@@ -909,9 +909,9 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 58.1. Создать `tests/load/tenPlayers.spec.ts` — подключить 10 гостевых Socket.IO клиентов одновременно через `Promise.all` (fixture `e2e_load_10_players`); каждый отправляет `playerJoin` (deps: предыдущие подзадачи)
-- [ ] 58.2. Запустить игровой цикл 60 секунд: каждый клиент отправляет `playerMove` каждые 100ms; записывать timestamp получения каждого `gameStateDelta` на каждом клиенте (deps: 58.1)
-- [ ] 58.3. После 60s: проверить max latency `gameStateDelta` < 100ms для всех 10 клиентов; проверить минимальный tick rate ≥ 18 tps (допустимое отклонение от 20 tps под нагрузкой) (deps: 58.2)
+- [x] 58.1. Создать `tests/load/tenPlayers.spec.ts` — подключить 10 гостевых Socket.IO клиентов одновременно через `Promise.all` (fixture `e2e_load_10_players`); каждый отправляет `playerJoin` (deps: предыдущие подзадачи)
+- [x] 58.2. Запустить игровой цикл 60 секунд: каждый клиент отправляет `playerMove` каждые 100ms; записывать timestamp получения каждого `gameStateDelta` на каждом клиенте (deps: 58.1)
+- [x] 58.3. После 60s: проверить max latency `gameStateDelta` < 100ms для всех 10 клиентов; проверить минимальный tick rate ≥ 18 tps (допустимое отклонение от 20 tps под нагрузкой) (deps: 58.2)
 
 #### TASK-59: E2E-тест Q-способностей 3 классов (TC-69)
 - **Сложность:** 6/10
@@ -923,10 +923,10 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 59.1. Создать `tests/e2e/specs/abilities.spec.ts` — подключить двух клиентов (fixture `e2e_abilities`): attacker (sniper) и target (tank, hp=200) (deps: предыдущие подзадачи)
-- [ ] 59.2. Снайпер отправляет `playerAbility({class: "sniper"})` → через ≤ 1 тик Танк получает `playerHit({damage: 20})`; `gameStateDelta` Танка показывает `hp === 180`; повторный `playerAbility` до истечения кулдауна (5s) игнорируется (deps: 59.1)
-- [ ] 59.3. Переподключить клиентов; attacker (tank): отправить `playerAbility({class: "tank"})` — через 1 секунду (fake timers) target получает `playerHit({damage: 30})`; проверить broadcast (deps: 59.2)
-- [ ] 59.4. Переподключить клиентов; attacker (assault): отправить `playerAbility({class: "assault"})` — `playerSpawned` нового положения с позицией смещённой на 150px; проверить кулдаун 3s (deps: 59.3)
+- [x] 59.1. Создать `tests/e2e/specs/abilities.spec.ts` — подключить двух клиентов (fixture `e2e_abilities`): attacker (sniper) и target (tank, hp=200) (deps: предыдущие подзадачи)
+- [x] 59.2. Снайпер отправляет `playerAbility({class: "sniper"})` → через ≤ 1 тик Танк получает `playerHit({damage: 20})`; `gameStateDelta` Танка показывает `hp === 180`; повторный `playerAbility` до истечения кулдауна (5s) игнорируется (deps: 59.1)
+- [x] 59.3. Переподключить клиентов; attacker (tank): отправить `playerAbility({class: "tank"})` — через 1 секунду (fake timers) target получает `playerHit({damage: 30})`; проверить broadcast (deps: 59.2)
+- [x] 59.4. Переподключить клиентов; attacker (assault): отправить `playerAbility({class: "assault"})` — `playerSpawned` нового положения с позицией смещённой на 150px; проверить кулдаун 3s (deps: 59.3)
 
 #### TASK-60: E2E-тест fog of war клиентской фильтрации (TC-70)
 - **Сложность:** 5/10
@@ -938,9 +938,9 @@ milestone: v0.1.0
 - **Type:** test
 
 Подзадачи:
-- [ ] 60.1. Создать `tests/e2e/specs/fogOfWar.spec.ts` — подключить observer-клиент (fixture `e2e_fog_of_war`: `{x: 200, y: 300}`) и hidden_player (`{x: 650, y: 300}`) — стена `{x: 400, y: 200, width: 50, height: 200}` между ними (deps: предыдущие подзадачи)
-- [ ] 60.2. Observer получает `gameState` с hidden_player; вычислить fog polygon через `useFogOfWar().computeFogPolygon(observerPos, walls, mapSize)`; проверить, что точка `{x: 650, y: 300}` не входит в полигон видимости (deps: 60.1)
-- [ ] 60.3. Hidden player перемещается на позицию `{x: 350, y: 300}` (по другую сторону стены, видимую observer-у); повторно вычислить fog polygon; проверить `{x: 350, y: 300}` входит в полигон (deps: 60.2)
+- [x] 60.1. Создать `tests/e2e/specs/fogOfWar.spec.ts` — подключить observer-клиент (fixture `e2e_fog_of_war`: `{x: 200, y: 300}`) и hidden_player (`{x: 650, y: 300}`) — стена `{x: 400, y: 200, width: 50, height: 200}` между ними (deps: предыдущие подзадачи)
+- [x] 60.2. Observer получает `gameState` с hidden_player; вычислить fog polygon через `useFogOfWar().computeFogPolygon(observerPos, walls, mapSize)`; проверить, что точка `{x: 650, y: 300}` не входит в полигон видимости (deps: 60.1)
+- [x] 60.3. Hidden player перемещается на позицию `{x: 350, y: 300}` (по другую сторону стены, видимую observer-у); повторно вычислить fog polygon; проверить `{x: 350, y: 300}` входит в полигон (deps: 60.2)
 
 ## Кросс-сервисные зависимости
 
