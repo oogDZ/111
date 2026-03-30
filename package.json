@@ -1,0 +1,14 @@
+{
+  "name": "multiplayer-2d-shooter",
+  "version": "0.0.1",
+  "private": true,
+  "workspaces": [
+    "src/game-client",
+    "src/game-server",
+    "src/auth"
+  ],
+  "scripts": {
+    "dev": "docker compose -f platform/docker/docker-compose.dev.yml up",
+    "build": "docker compose -f platform/docker/docker-compose.dev.yml build"
+  }
+}
