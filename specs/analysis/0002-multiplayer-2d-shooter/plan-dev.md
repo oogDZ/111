@@ -438,9 +438,9 @@ milestone: v0.1.0
 - **Type:** feature
 
 Подзадачи:
-- [ ] 21.1. Создать `src/game-server/middleware/jwtVerify.ts` — функция `extractUserFromHandshake(socket)`: извлечь cookie `token` из `socket.handshake.headers.cookie`, разобрать через `cookie` npm пакет или вручную
-- [ ] 21.2. Реализовать верификацию: `jsonwebtoken.verify(token, JWT_SECRET)` — при успехе вернуть `{userId, username}`; при ошибке (`JsonWebTokenError`, `TokenExpiredError`) — вернуть `null` (гостевой режим, не блокировать соединение)
-- [ ] 21.3. Применить `jwtVerify` в `connectionHandler` при установке соединения: если результат не `null` — привязать `userId` и `username` к `PlayerState`; иначе — использовать `guestId` из `socket.handshake.query.guestId`
+- [x] 21.1. Создать `src/game-server/middleware/jwtVerify.ts` — функция `extractUserFromHandshake(socket)`: извлечь cookie `token` из `socket.handshake.headers.cookie`, разобрать через `cookie` npm пакет или вручную
+- [x] 21.2. Реализовать верификацию: `jsonwebtoken.verify(token, JWT_SECRET)` — при успехе вернуть `{userId, username}`; при ошибке (`JsonWebTokenError`, `TokenExpiredError`) — вернуть `null` (гостевой режим, не блокировать соединение)
+- [x] 21.3. Применить `jwtVerify` в `connectionHandler` при установке соединения: если результат не `null` — привязать `userId` и `username` к `PlayerState`; иначе — использовать `guestId` из `socket.handshake.query.guestId`
 
 #### TASK-22: connectionHandler — join, disconnect, spawn
 - **Сложность:** 5/10
